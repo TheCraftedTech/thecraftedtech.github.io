@@ -37,70 +37,111 @@ Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 ├── assets/
 │   ├── css/site.css         gemeinsames Stylesheet
 │   ├── js/main.js           Icons, Teilen-Menü, Lightbox, Animationen …
+│   ├── business-card/       Visitenkarte: Einstellungen, Karte, Konfigurator, Bild-Export, QR
 │   ├── fonts/               Plus Jakarta Sans, IBM Plex Mono (lokal eingebunden)
-│   └── img/                 Logo, Screenshots, og/ (Vorschaubilder)
+│   └── img/                 Logo, Screenshots, og/ (Vorschaubilder), cards/ (Kartenbilder)
+├── business-card.html       digitale Visitenkarte
 ├── tools/og/                Vorlage + Skript für die Vorschaubilder
+├── tools/cards/             Skript für die Bilder der fertigen Karten
 ├── 404.html · sitemap.xml · robots.txt
 └── README.md
 ```
 
 ## Digitale Visitenkarte
 
-`business-card.html` ist eine eigenständige Datei, die sich per URL-Parametern anpassen und auf anderen Websites per `<iframe>` einbinden lässt.
+`business-card.html` ist eine Visitenkarte, die sich über URL-Parameter gestalten, auf Websites einbinden und als Bild exportieren lässt.
 
-**Konfigurator mit Vorschau und fertigem Einbett-Code:** <https://thecraftedtech.github.io/business-card.html?builder>
+**Konfigurator:** <https://thecraftedtech.github.io/business-card.html?builder>
+
+Ein eigenes Werkzeug mit meinem Profil als Ausgangspunkt: öffentlich erreichbar, aber von der Website aus nicht verlinkt.
+
+- Felder frei hinzufügen, sortieren (ziehen oder Pfeile) und beschriften
+- QR-Codes: Link zur Karte, Kontaktdaten oder eigener Link
+- Bild kopieren oder als PNG herunterladen: wie die Karte, 85 × 55 mm (auch mit Beschnitt, 600 dpi), quadratischer Sticker, nur QR-Code (auch SVG)
+- Fertige Karten zum Teilen und Einbinden, kompakt im Querformat oder quadratisch
+
+Alles läuft im Browser; für QR-Codes und Bilder wird kein externer Dienst genutzt.
+
+### Fertige Karten
+
+Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (nur `layout`, `width`, `scale`, `image`). Alle Karten eines Formats sind gleich groß: Querformat 560 × 280, Quadrat 360 × 360.
+
+| Karte | Querformat | Quadrat |
+| --- | --- | --- |
+| Profil | <https://thecraftedtech.github.io/business-card.html?profil> | <https://thecraftedtech.github.io/business-card.html?profil&layout=square> |
+| OpenCue | <https://thecraftedtech.github.io/business-card.html?opencue> | <https://thecraftedtech.github.io/business-card.html?opencue&layout=square> |
+| Home TV | <https://thecraftedtech.github.io/business-card.html?hometv> | <https://thecraftedtech.github.io/business-card.html?hometv&layout=square> |
+
+Einbetten (das Seitenverhältnis bleibt auf jeder Breite erhalten):
 
 ```html
-<iframe src="https://thecraftedtech.github.io/business-card.html?layout=row&title=Technische+Betreuung"
-        title="Visitenkarte von TheCraftedTech" loading="lazy" allow="clipboard-write"
-        referrerpolicy="strict-origin-when-cross-origin"
-        style="border:0;width:100%;max-width:644px;height:300px"></iframe>
+<iframe src="https://thecraftedtech.github.io/business-card.html?opencue" title="Visitenkarte OpenCue" loading="lazy"
+        style="border:0;width:100%;max-width:564px;height:auto;aspect-ratio:564/284"></iframe>
 ```
+
+Die Bilder funktionieren auch dort, wo iframes nicht erlaubt sind, etwa in einer GitHub-README:
+
+```markdown
+[![Visitenkarte](https://thecraftedtech.github.io/assets/img/cards/profil.png)](https://thecraftedtech.github.io/business-card.html?profil)
+```
+
+Neue oder geänderte Karten stehen in `assets/business-card/config.js` unter `publicCards`. Danach die Bilder neu erzeugen (Python 3 und Edge oder Chrome):
+
+```bash
+python tools/cards/make_cards.py
+```
+
+### Eigene Karten einbetten
+
+```html
+<iframe src="https://thecraftedtech.github.io/business-card.html?layout=row&f=email:name@example.org&f=qr:card"
+        title="Visitenkarte" loading="lazy" allow="clipboard-write"
+        style="border:0;width:100%;max-width:644px;height:420px"></iframe>
+```
+
+Den passenden Code samt automatischer Höhe liefert der Konfigurator.
+
+### Parameter
 
 | Parameter | Werte | Standard |
 | --- | --- | --- |
-| `layout` | `card`, `row`, `badge` | `card` |
+| `name`, `title`, `text` | Freitext | `TheCraftedTech`, `Technische Betreuung`, leer |
+| `f` | ein Feld als `typ:Wert\|Beschriftung`, mehrfach; Reihenfolge zählt | Website und GitHub |
+| `avatar` | `logo`, `github`, `none`, Dateiname aus `assets/img/` oder `https`-Adresse eines Bildes | `logo` |
+| `vcard` | `1` / `0`, Button „Kontakt speichern“ | `0` |
+| `layout` | `card`, `row`, `compact` (fest 560 × 280), `square` (fest 360 × 360), `badge` | `card` |
 | `theme` | `dark`, `light`, `sand` | `dark` |
 | `bg` | `grid`, `glow`, `beams`, `logo`, `plain` | `grid` |
-| `accent`, `accent2` | Hex-Farbe ohne `#` | `ffa51f`, `3b82ff` |
+| `style` | `boxes`, `plain`, `icons` | `boxes` |
+| `font` | `sans`, `mono` | `sans` |
+| `accent`, `accent2`, `bgcolor`, `textcolor` | Hex-Farbe ohne `#` | `ffa51f`, `3b82ff`, aus dem Theme |
 | `radius` | `0`–`48` (px) | `22` |
-| `name`, `title`, `text` | Freitext | `TheCraftedTech`, `Technische Betreuung`, leer |
-| `email`, `phone` | Adresse bzw. Nummer | leer |
-| `website` | `https`-Adresse | `thecraftedtech.github.io` |
-| `github` | Benutzername | `TheCraftedTech` |
-| `avatar` | `logo`, `github`, `none`, Dateiname aus `assets/img/`, `https`-URL (nur erlaubte Hosts) | `logo` |
-| `vcard` | `1` / `0` – Button „Kontakt speichern“ | `1` |
-| `width` | Breite: `480` (px) oder `80%` | je Layout 400 / 640 / 460 px |
-| `height` | Höhe: `520` (px) oder `100%`; zu großer Inhalt wird verkleinert | so hoch wie der Inhalt |
+| `width` | `480` (px) oder `80%` | je Layout 400 / 640 / 460 px |
+| `height` | `520` (px) oder `100%`; zu großer Inhalt wird verkleinert | so hoch wie der Inhalt |
 | `scale` | Inhaltsgröße in Prozent, `50`–`150` | `100` |
-| `logosize` | Bildgröße in px, `24`–`240` | `104` (Badge `46`) |
+| `logosize`, `qrsize` | `24`–`240` bzw. `80`–`320` (px) | `104` (Badge `46`), `148` |
 | `shape` | `rounded`, `circle`, `square` | `rounded` |
 | `align` | `center`, `left` | `center` |
 | `namestyle` | `white` (einfarbig), `gradient` | `white` |
-| `border`, `footer` | `1` / `0` – Rahmen bzw. Link unten | `1` |
+| `border`, `footer` | `1` / `0`, Rahmen bzw. Link unten | `1` |
+| `image` | `card`, `print`, `bleed`, `square`, `qr`: nur das Bild anzeigen | – |
+| `card` | Name einer fertigen Karte; kurz auch `?NAME` | – |
 
-Ein leerer Wert blendet das Feld aus (z. B. `&github=`).
+Feldtypen: `email`, `phone`, `whatsapp`, `website`, `link`, `github`, `instagram`, `youtube`, `linkedin`, `x`, `telegram`, `discord`, `address`, `text`, `heading`, `divider`, `qr` (`qr:card`, `qr:contact`, `qr:https://…`). Ohne `f` gelten die Kurzformen `email`, `phone`, `website`, `github`.
 
-### Domains freischalten
+### Einstellungen
 
-Die Karte lässt sich nur auf Domains einbetten, die in `business-card.html` unter `ALLOWED_DOMAINS` stehen. Alle anderen sehen das Sperrbild „Domain nicht freigeschaltet“ mit einem Link zur Website und zu einer vorausgefüllten GitHub-Anfrage.
+In `assets/business-card/config.js`:
 
-```js
-var ALLOWED_DOMAINS = [
-  'thecraftedtech.github.io',
-  'example.org',          // genau diese Domain
-  '*.example.org',        // alle Subdomains (www, blog, …)
-  'localhost', '127.0.0.1'
-];
-```
+- `publicCards`: die fertigen Karten
+- `imageHosts`: von welchen Servern eigene Profilbilder geladen werden (`'*'` = alle). Im Bild-Export erscheinen nur Bilder von Servern, die das per CORS erlauben.
+- `allowedEmails`: optional die einzigen E-Mail-Adressen, die auf Karten angezeigt werden (leer = alle)
 
-- Nie `*.github.io` eintragen – das würde jede fremde GitHub-Seite freischalten.
-- `ALLOW_DIRECT = false` sperrt die Karte zusätzlich beim direkten Aufruf (der Konfigurator bleibt erreichbar).
-- `ALLOWED_EMAILS` legt optional fest, welche E-Mail-Adressen überhaupt angezeigt werden.
-- Die einbettende Seite darf den Referrer nicht unterdrücken (Firefox); der Einbett-Code setzt dafür `referrerpolicy`.
-- Das ist ein Schutz im Browser gegen unerwünschtes Einbinden, keine Zugriffskontrolle: Der Quellcode ist öffentlich und kann kopiert werden.
+Karten lassen sich auf jeder Website einbinden. Alle Angaben stehen im Link der Karte; es gibt kein Konto und keine Datenbank.
 
-Eine GitHub-README unterstützt keine iframes; dort stattdessen verlinken.
+Der Einbett-Code enthält einen Herkunfts-Kommentar, exportierte Bilder tragen die Herkunft unsichtbar in ihren Dateiangaben.
+
+Eine GitHub-README unterstützt keine iframes; dort das Kartenbild verwenden.
 
 ## Lokal ansehen
 
