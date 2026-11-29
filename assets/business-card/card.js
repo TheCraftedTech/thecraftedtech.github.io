@@ -441,7 +441,7 @@
     foot.href = 'https://thecraftedtech.github.io/'; foot.target = '_blank'; foot.rel = 'noopener';
     inner.appendChild(foot);
 
-    document.title = (m.name || 'Visitenkarte') + (m.title ? ' — ' + m.title : '');
+    document.title = (m.name || 'Visitenkarte') + (m.title ? ' - ' + m.title : '');
     $('stage').hidden = false;
     return setupSize(card, m);
   }
@@ -514,7 +514,7 @@
     $('inner').innerHTML = '<img class="avatar" src="assets/img/logo-192.png" alt="">' +
       '<h1 class="name">Karte nicht gefunden</h1><p class="text">Diese Visitenkarte gibt es nicht.</p>' +
       '<div class="notice-actions"><a href="https://thecraftedtech.github.io/" target="_blank" rel="noopener">Zur Website</a></div>';
-    document.title = 'Karte nicht gefunden';
+    document.title = 'Karte nicht gefunden - TheCraftedTech';
     $('stage').hidden = false;
     return setupSize(card, m);
   }
@@ -526,7 +526,7 @@
     stage.textContent = '';
     stage.classList.add('image');
     stage.hidden = false;
-    document.title = (m.name || 'Visitenkarte') + ' — ' + formats[format].label;
+    document.title = (m.name || 'Visitenkarte') + ' - ' + formats[format].label;
     window.TCTExport.render(m, format, { scale: 2 }).then(function (canvas) {   // Anzeige klein, Download groß
       var img = el('img');
       img.id = 'export';

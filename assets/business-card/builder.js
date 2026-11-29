@@ -17,7 +17,7 @@
   function run(q) {
     var root = document.documentElement;
     root.classList.add('builder');
-    document.title = 'Visitenkarten-Konfigurator — TheCraftedTech';
+    document.title = 'Visitenkarten-Konfigurator - TheCraftedTech';
     $('builder').hidden = false;
 
     var form = $('form'), frame = $('preview'), list = $('fieldList'), measured = 420;
