@@ -15,7 +15,7 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
 | 404 | `404.html` | Eigene „Nicht gefunden“-Seite |
-| Visitenkarte | `karte.html` | Einbettbare digitale Visitenkarte (siehe unten) |
+| Visitenkarte | `business-card.html` | Einbettbare digitale Visitenkarte (siehe unten) |
 
 Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 
@@ -46,13 +46,14 @@ Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 
 ## Digitale Visitenkarte
 
-`karte.html` ist eine eigenständige Datei, die sich per URL-Parametern anpassen und auf anderen Websites per `<iframe>` einbinden lässt.
+`business-card.html` ist eine eigenständige Datei, die sich per URL-Parametern anpassen und auf anderen Websites per `<iframe>` einbinden lässt.
 
-**Konfigurator mit Vorschau und fertigem Einbett-Code:** <https://thecraftedtech.github.io/karte.html?builder>
+**Konfigurator mit Vorschau und fertigem Einbett-Code:** <https://thecraftedtech.github.io/business-card.html?builder>
 
 ```html
-<iframe src="https://thecraftedtech.github.io/karte.html?layout=row&title=Technische+Betreuung"
+<iframe src="https://thecraftedtech.github.io/business-card.html?layout=row&title=Technische+Betreuung"
         title="Visitenkarte von TheCraftedTech" loading="lazy" allow="clipboard-write"
+        referrerpolicy="strict-origin-when-cross-origin"
         style="border:0;width:100%;max-width:644px;height:300px"></iframe>
 ```
 
@@ -69,10 +70,37 @@ Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 | `github` | Benutzername | `TheCraftedTech` |
 | `avatar` | `logo`, `github`, `none`, Dateiname aus `assets/img/`, `https`-URL (nur erlaubte Hosts) | `logo` |
 | `vcard` | `1` / `0` – Button „Kontakt speichern“ | `1` |
+| `width` | Breite: `480` (px) oder `80%` | je Layout 400 / 640 / 460 px |
+| `height` | Höhe: `520` (px) oder `100%`; zu großer Inhalt wird verkleinert | so hoch wie der Inhalt |
+| `scale` | Inhaltsgröße in Prozent, `50`–`150` | `100` |
+| `logosize` | Bildgröße in px, `24`–`240` | `104` (Badge `46`) |
+| `shape` | `rounded`, `circle`, `square` | `rounded` |
+| `align` | `center`, `left` | `center` |
+| `namestyle` | `white` (einfarbig), `gradient` | `white` |
+| `border`, `footer` | `1` / `0` – Rahmen bzw. Link unten | `1` |
 
 Ein leerer Wert blendet das Feld aus (z. B. `&github=`).
 
-**Hinweis zu Missbrauch:** Wer die Adresse kennt, kann eigene Parameter setzen. In `karte.html` lässt sich mit `ALLOWED_EMAILS` festlegen, welche E-Mail-Adressen angezeigt werden dürfen. Eine GitHub-README unterstützt keine iframes; dort stattdessen verlinken.
+### Domains freischalten
+
+Die Karte lässt sich nur auf Domains einbetten, die in `business-card.html` unter `ALLOWED_DOMAINS` stehen. Alle anderen sehen das Sperrbild „Domain nicht freigeschaltet“ mit einem Link zur Website und zu einer vorausgefüllten GitHub-Anfrage.
+
+```js
+var ALLOWED_DOMAINS = [
+  'thecraftedtech.github.io',
+  'example.org',          // genau diese Domain
+  '*.example.org',        // alle Subdomains (www, blog, …)
+  'localhost', '127.0.0.1'
+];
+```
+
+- Nie `*.github.io` eintragen – das würde jede fremde GitHub-Seite freischalten.
+- `ALLOW_DIRECT = false` sperrt die Karte zusätzlich beim direkten Aufruf (der Konfigurator bleibt erreichbar).
+- `ALLOWED_EMAILS` legt optional fest, welche E-Mail-Adressen überhaupt angezeigt werden.
+- Die einbettende Seite darf den Referrer nicht unterdrücken (Firefox); der Einbett-Code setzt dafür `referrerpolicy`.
+- Das ist ein Schutz im Browser gegen unerwünschtes Einbinden, keine Zugriffskontrolle: Der Quellcode ist öffentlich und kann kopiert werden.
+
+Eine GitHub-README unterstützt keine iframes; dort stattdessen verlinken.
 
 ## Lokal ansehen
 

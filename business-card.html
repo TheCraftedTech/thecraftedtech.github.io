@@ -2,8 +2,10 @@
 <!--
   Digitale Visitenkarte von TheCraftedTech — eine Datei, gesteuert über URL-Parameter.
 
-  Konfigurator:  karte.html?builder
-  Beispiel:      karte.html?title=Technische+Betreuung&layout=row&bg=beams&radius=24
+  Konfigurator:  business-card.html?builder
+  Beispiel:      business-card.html?title=Technische+Betreuung&layout=row&bg=beams&radius=24
+
+  Einbetten ist nur auf freigeschalteten Domains möglich: siehe ALLOWED_DOMAINS im Skript.
 
   Parameter (alle optional; leerer Wert = Feld ausblenden, z. B. &github=)
     layout    card | row | badge                       (Standard: card)
@@ -21,6 +23,18 @@
     github    GitHub-Benutzername
     avatar    logo | github | none | Dateiname aus assets/img | https-URL (erlaubte Hosts)
     vcard     1 = Button „Kontakt speichern“, 0 = aus   (Standard: 1)
+
+  Größe und Feinschliff
+    width     Breite, z. B. 480 (px) oder 80%          (Standard: je Layout 400 / 640 / 460 px)
+    height    Höhe, z. B. 520 (px) oder 100%           (Standard: so hoch wie der Inhalt)
+              Passt der Inhalt nicht hinein, wird er verkleinert statt abgeschnitten.
+    scale     Inhaltsgröße in Prozent, 50–150          (Standard: 100)
+    logosize  Größe des Bildes in px, 24–240           (Standard: 104, Badge 46)
+    shape     rounded | circle | square                (Standard: rounded)
+    align     center | left                            (Standard: center)
+    namestyle white | gradient                         (Standard: white)
+    border    1 | 0   Rahmen                           (Standard: 1)
+    footer    1 | 0   Link zur Website unten           (Standard: 1)
 -->
 <html lang="de">
 <head>
@@ -55,7 +69,9 @@
     position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 400px;
     background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 28px 24px 18px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
   }
+  .inner { width: 100%; min-width: 0; }
   .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .bg::before, .bg::after { content: ""; position: absolute; inset: 0; }
   .bg-glow .bg::before, .bg-grid .bg::before {
@@ -78,7 +94,7 @@
   .bg-logo .bg::before { inset: -30px; background: url(assets/img/logo-512.png) center / cover; filter: blur(14px) saturate(1.2); }
   .bg-logo .bg::after { background: color-mix(in srgb, var(--bg) 78%, transparent); }
 
-  .avatar { width: 104px; height: 104px; border-radius: min(var(--radius), 30px); object-fit: cover; display: block; margin: 0 auto 16px; border: 2px solid color-mix(in srgb, var(--fg) 14%, transparent); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+  .avatar { width: var(--avatar, 104px); height: var(--avatar, 104px); max-width: 100%; flex: none; border-radius: var(--avatar-radius, min(var(--radius), 30px)); object-fit: cover; display: block; margin: 0 auto 16px; border: 2px solid color-mix(in srgb, var(--fg) 14%, transparent); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
   .role { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); overflow-wrap: anywhere; }
   .theme-light .role, .theme-sand .role { color: color-mix(in srgb, var(--accent) 62%, #000); }
   .name { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; overflow-wrap: anywhere; }
@@ -104,15 +120,17 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ---------- Layout: row ---------- */
-  .layout-row { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 22px; align-items: center; padding: 22px 22px 14px; }
+  .layout-row { max-width: 640px; padding: 22px 22px 14px; }
+  .layout-row .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 22px; align-items: center; }
   .layout-row .contacts { margin-top: 0; }
   .layout-row .foot { grid-column: 1 / -1; }
-  .layout-row.no-contacts { grid-template-columns: 1fr; }
-  @media (max-width: 500px) { .layout-row { grid-template-columns: 1fr; } .layout-row .contacts { margin-top: 18px; } }
+  .layout-row.no-contacts .inner { grid-template-columns: 1fr; }
+  @media (max-width: 500px) { .layout-row .inner { grid-template-columns: 1fr; } .layout-row .contacts { margin-top: 18px; } }
 
   /* ---------- Layout: badge (schmal, z. B. für Footer) ---------- */
-  .layout-badge { max-width: 460px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; }
-  .layout-badge .avatar { width: 46px; height: 46px; margin: 0; border-radius: min(var(--radius), 13px); box-shadow: none; }
+  .layout-badge { max-width: 460px; padding: 10px 12px; text-align: left; }
+  .layout-badge .inner { display: flex; align-items: center; gap: 12px; }
+  .layout-badge .avatar { width: var(--avatar, 46px); height: var(--avatar, 46px); margin: 0; border-radius: var(--avatar-radius, min(var(--radius), 13px)); box-shadow: none; }
   .layout-badge .head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
   .layout-badge .who { flex: 1; min-width: 0; }
   .layout-badge .role { font-size: 10.5px; margin: 0; }
@@ -122,6 +140,39 @@
   .layout-badge .contacts { display: flex; margin: 0; gap: 6px; }
   .layout-badge .contacts a { width: 36px; height: 36px; padding: 0; justify-content: center; }
   .layout-badge .contacts a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- Feinschliff-Optionen ---------- */
+  .card.shape-circle { --avatar-radius: 50%; }
+  .card.shape-square { --avatar-radius: 0px; }
+  .card.no-border { border-color: transparent; }
+  .card.no-foot .foot { display: none; }
+  .card.align-left { text-align: left; }
+  .card.align-left .avatar { margin-left: 0; }
+  .card.align-left .text { margin-left: 0; }
+  .card.align-left .foot { text-align: left; }
+  .card.name-gradient .name { width: fit-content; max-width: 100%; margin-inline: auto; background: linear-gradient(100deg, var(--accent) 5%, color-mix(in srgb, var(--accent) 45%, #ff4f6d) 50%, var(--accent2) 105%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card.name-gradient.align-left .name, .card.name-gradient.layout-badge .name { margin-inline: 0; }
+
+  /* ---------- Sperrbild (Domain nicht freigeschaltet) ---------- */
+  .card.locked { text-align: center; }
+  .testcard { position: relative; height: 112px; margin: 0 auto 18px; border-radius: min(var(--radius), 14px); overflow: hidden; background: linear-gradient(90deg, #c9c9c9 0 14.28%, #c8c21c 0 28.56%, #19b9bd 0 42.84%, #1fb33a 0 57.12%, #b92ab4 0 71.4%, #c22a22 0 85.68%, #2436c4 0); }
+  .testcard::after { content: ""; position: absolute; inset: 62% 0 0; background: repeating-linear-gradient(90deg, #07080b 0 18px, #1b1e26 18px 36px); }
+  .testcard img { position: absolute; z-index: 1; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 16px; border: 3px solid #07080b; }
+  .lock-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; line-height: 1.25; }
+  .lock-text { margin: 0 auto; max-width: 36ch; font-size: 13.5px; color: var(--dim); overflow-wrap: anywhere; }
+  .lock-text b { color: var(--fg); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; }
+  .lock-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .lock-actions a { padding: 9px 14px; border-radius: min(var(--radius), 12px); border: 1px solid var(--line); background: var(--field); color: var(--fg); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+  .lock-actions a:first-child { background: var(--accent); border-color: var(--accent); color: #0a0b0e; }
+  .layout-row.locked .inner { display: block; }
+  .layout-badge.locked .inner { gap: 12px; }
+  .layout-badge.locked .testcard { width: 52px; height: 44px; margin: 0; flex: none; }
+  .layout-badge.locked .testcard img { display: none; }
+  .layout-badge.locked .lock-body { flex: 1; min-width: 0; text-align: left; }
+  .layout-badge.locked .lock-title { font-size: 13.5px; margin: 0; }
+  .layout-badge.locked .lock-text { display: none; }
+  .layout-badge.locked .lock-actions { justify-content: flex-start; margin-top: 3px; gap: 10px; }
+  .layout-badge.locked .lock-actions a, .layout-badge.locked .lock-actions a:first-child { padding: 0; border: 0; background: none; color: var(--accent); font-size: 12px; }
 
   /* ---------- direkt geöffnet (nicht im iframe) ---------- */
   html.standalone body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(700px 420px at 10% 0%, rgba(255,165,31,.14), transparent 70%), radial-gradient(700px 480px at 100% 100%, rgba(59,130,255,.14), transparent 70%), #07080b; }
@@ -144,6 +195,13 @@
   .fields input, .fields select, .out textarea { width: 100%; background: #0a0c11; border: 1px solid #2a303c; border-radius: 10px; color: #f4f5f7; padding: 9px 11px; font: inherit; font-size: 14px; }
   .fields input[type=color] { height: 41px; padding: 4px; cursor: pointer; }
   .fields input[type=range] { padding: 0; accent-color: #ffa51f; height: 41px; }
+  .fields h2 { grid-column: 1 / -1; margin: 8px 0 -2px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #ffa51f; }
+  .fields h2:first-child { margin-top: 0; }
+  .fields label.check { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+  .fields label.check input { width: 17px; height: 17px; accent-color: #ffa51f; }
+  .hint { margin: 0 0 14px; font-size: 12.5px; color: #9aa0ab; }
+  .domains { margin-top: 16px; padding: 14px 16px; border: 1px solid rgba(59,130,255,.35); background: rgba(59,130,255,.1); border-radius: 12px; font-size: 13px; color: #c9d8f5; }
+  .domains code { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #f4f5f7; }
   .preview { border: 1px dashed #2a303c; border-radius: 16px; padding: 18px; background: repeating-conic-gradient(#10131a 0 25%, #0b0d12 0 50%) 0 0 / 22px 22px; }
   .preview iframe { display: block; width: 100%; border: 0; margin: 0 auto; height: 460px; }
   .out { margin-top: 18px; }
@@ -158,19 +216,21 @@
 <div class="stage" id="stage" hidden>
   <article class="card" id="card">
     <div class="bg" aria-hidden="true"></div>
-    <div class="head">
-      <img class="avatar" id="avatar" alt="" width="104" height="104">
-      <div class="who">
-        <p class="role" id="role"></p>
-        <h1 class="name" id="name"></h1>
-        <p class="text" id="text"></p>
+    <div class="inner" id="inner">
+      <div class="head">
+        <img class="avatar" id="avatar" alt="" width="104" height="104">
+        <div class="who">
+          <p class="role" id="role"></p>
+          <h1 class="name" id="name"></h1>
+          <p class="text" id="text"></p>
+        </div>
       </div>
+      <div class="side" id="side">
+        <ul class="contacts" id="contacts"></ul>
+        <button type="button" class="save" id="save"></button>
+      </div>
+      <a class="foot" href="https://thecraftedtech.github.io/" target="_blank" rel="noopener">thecraftedtech.github.io</a>
     </div>
-    <div class="side" id="side">
-      <ul class="contacts" id="contacts"></ul>
-      <button type="button" class="save" id="save"></button>
-    </div>
-    <a class="foot" href="https://thecraftedtech.github.io/" target="_blank" rel="noopener">thecraftedtech.github.io</a>
   </article>
 </div>
 
@@ -181,12 +241,24 @@
   <div class="b-grid">
     <form class="panel" id="form" autocomplete="off">
       <div class="fields">
+        <h2>Design</h2>
         <label>Layout<select name="layout"><option value="card">Karte (hochkant)</option><option value="row">Quer</option><option value="badge">Badge (schmal)</option></select></label>
         <label>Theme<select name="theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="sand">Sand (Logo)</option></select></label>
         <label>Hintergrund<select name="bg"><option value="grid">Raster</option><option value="glow">Verlauf</option><option value="beams">Strahler</option><option value="logo">Logo unscharf</option><option value="plain">Einfarbig</option></select></label>
         <label><span>Eckenradius: <span id="radiusOut"></span></span><input type="range" name="radius" min="0" max="48"></label>
         <label>Akzentfarbe<input type="color" name="accent"></label>
         <label>Zweite Farbe<input type="color" name="accent2"></label>
+        <label>Name im Stil<select name="namestyle"><option value="white">Einfarbig</option><option value="gradient">Farbverlauf</option></select></label>
+        <label>Ausrichtung<select name="align"><option value="center">Zentriert</option><option value="left">Linksbündig</option></select></label>
+        <label>Rahmen<select name="border"><option value="1">anzeigen</option><option value="0">ausblenden</option></select></label>
+        <label>Link unten<select name="footer"><option value="1">anzeigen</option><option value="0">ausblenden</option></select></label>
+        <h2>Größe</h2>
+        <label>Breite (px oder %)<input name="width" maxlength="7" placeholder="automatisch" inputmode="text"></label>
+        <label>Höhe (px oder %)<input name="height" maxlength="7" placeholder="automatisch" inputmode="text"></label>
+        <label>Bildgröße in px<input name="logosize" type="number" min="24" max="240" placeholder="automatisch"></label>
+        <label>Bildform<select name="shape"><option value="rounded">Abgerundet</option><option value="circle">Kreis</option><option value="square">Eckig</option></select></label>
+        <label class="wide"><span>Inhaltsgröße: <span id="scaleOut"></span></span><input type="range" name="scale" min="50" max="150" step="5"></label>
+        <h2>Inhalt</h2>
         <label class="wide">Titel / Rolle<input name="title" maxlength="60"></label>
         <label class="wide">Name<input name="name" maxlength="60"></label>
         <label class="wide">Zusatztext<input name="text" maxlength="160"></label>
@@ -196,7 +268,9 @@
         <label class="wide">Website<input name="website" maxlength="200"></label>
         <label>Profilbild<select name="avatar"><option value="logo">Logo</option><option value="github">GitHub-Profilbild</option><option value="none">Kein Bild</option></select></label>
         <label>„Kontakt speichern“<select name="vcard"><option value="1">anzeigen</option><option value="0">ausblenden</option></select></label>
+        <label class="check"><input type="checkbox" name="locked"> Sperrbild ansehen (so sehen fremde Domains die Karte)</label>
       </div>
+      <div class="domains">Einbetten dürfen nur: <code id="domainList"></code><br>Liste ändern: <code>ALLOWED_DOMAINS</code> in <code>business-card.html</code>.</div>
     </form>
     <div>
       <div class="preview"><iframe id="preview" title="Vorschau der Visitenkarte" allow="clipboard-write"></iframe></div>
@@ -217,14 +291,30 @@
   'use strict';
 
   /* ===== Einstellungen ===================================================== */
-  var PUBLIC_URL = 'https://thecraftedtech.github.io/karte.html';
+  var PUBLIC_URL = 'https://thecraftedtech.github.io/business-card.html';
 
   var DEFAULTS = {
     layout: 'card', theme: 'dark', bg: 'grid', radius: '22', accent: 'ffa51f', accent2: '3b82ff',
     name: 'TheCraftedTech', title: 'Technische Betreuung', text: '',
     email: '', phone: '', website: 'thecraftedtech.github.io', github: 'TheCraftedTech',
-    avatar: 'logo', vcard: '1'
+    avatar: 'logo', vcard: '1',
+    width: '', height: '', scale: '100', logosize: '', shape: 'rounded', align: 'center', namestyle: 'white', border: '1', footer: '1'
   };
+
+  // Whitelist: Nur auf diesen Domains darf die Karte eingebettet werden.
+  //   'example.org'      genau diese Domain (www.example.org zählt extra)
+  //   '*.example.org'    alle Subdomains davon
+  // Nie '*.github.io' eintragen – das wäre jede fremde GitHub-Seite.
+  var ALLOWED_DOMAINS = [
+    'thecraftedtech.github.io',
+    'localhost', '127.0.0.1',
+    'github.com', 'github.io',
+    'phenomenal.de',
+    'ergotherapie-wolke.ch'
+  ];
+  var ALLOW_DIRECT = true;                       // false = Karte auch bei direktem Aufruf sperren
+  var REQUEST_URL = 'https://github.com/TheCraftedTech/thecraftedtech.github.io/issues/new';
+  var LAYOUT_WIDTH = { card: 400, row: 640, badge: 460 };
 
   // Schutz vor Missbrauch: Wer die URL kennt, kann eigene Parameter setzen.
   // Trage hier deine Adressen ein, dann zeigt die Karte NUR diese an (leer = jede erlaubt).
@@ -279,6 +369,80 @@
     return 'assets/img/logo-512.png';
   }
 
+  /* ===== Domain-Whitelist ================================================== */
+  var embedded = window.parent !== window;
+
+  function hostOf(url) { try { return new URL(url).hostname.toLowerCase(); } catch (e) { return ''; } }
+
+  function domainAllowed(host) {
+    return !!host && ALLOWED_DOMAINS.some(function (entry) {
+      var d = entry.toLowerCase();
+      if (d.indexOf('*.') === 0) return host.length > d.length - 1 && host.slice(-(d.length - 1)) === d.slice(1);
+      return host === d;
+    });
+  }
+
+  // Liefert null, wenn alles erlaubt ist, sonst den Namen der gesperrten Domain ('' = nicht erkennbar).
+  // Chrome/Safari nennen alle übergeordneten Seiten (ancestorOrigins), sonst zählt der Referrer.
+  function blockedDomain() {
+    if (location.protocol === 'file:') return null;            // lokale Datei auf dem eigenen Rechner
+    if (!embedded) return ALLOW_DIRECT ? null : '';
+    var chain = location.ancestorOrigins && location.ancestorOrigins.length
+      ? Array.prototype.slice.call(location.ancestorOrigins) : [document.referrer];
+    for (var i = 0; i < chain.length; i++) {
+      var host = hostOf(chain[i]);
+      if (!domainAllowed(host)) return host;
+    }
+    return null;
+  }
+
+  /* ===== Größe ============================================================= */
+  // '480', '480px' oder '80%' -> { n, unit } ; alles andere -> null
+  function parseSize(value, minPx, maxPx) {
+    var m = /^(\d{1,4})\s*(px|%)?$/.exec(String(value).trim());
+    if (!m) return null;
+    var unit = m[2] || 'px', n = +m[1];
+    return { unit: unit, n: unit === '%' ? Math.min(100, Math.max(10, n)) : Math.min(maxPx, Math.max(minPx, n)) };
+  }
+  function intIn(value, min, max, fallback) { var n = parseInt(value, 10); return isNaN(n) ? fallback : Math.min(max, Math.max(min, n)); }
+
+  function setupSize(card, layout) {
+    var inner = $('inner');
+    var w = parseSize(raw('width'), 160, 1200), h = parseSize(raw('height'), 56, 1600);
+    var scale = intIn(raw('scale'), 50, 150, 100) / 100;
+
+    card.style.width = '';
+    if (!w) card.style.maxWidth = Math.round(LAYOUT_WIDTH[layout] * Math.max(1, scale)) + 'px';
+    else if (w.unit === 'px') card.style.maxWidth = w.n + 'px';
+    else {                                   // Prozent: im iframe regelt das die einbettende Seite
+      card.style.maxWidth = 'none';
+      if (!embedded) card.style.width = w.n + '%';
+    }
+
+    function fit() {
+      var zoom = scale;
+      inner.style.zoom = zoom;
+      card.style.height = '';
+      if (!h) return;
+      var target = h.unit === 'px' ? h.n : Math.round(embedded ? window.innerHeight - 4 : window.innerHeight * h.n / 100 - (h.n === 100 ? 48 : 0));
+      var css = getComputedStyle(card);
+      var room = target - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - 2;
+      for (var i = 0; i < 5; i++) {          // mehrfach, weil sich beim Verkleinern der Umbruch ändert
+        var needed = inner.getBoundingClientRect().height;
+        if (needed <= room + 0.5 || zoom <= 0.3) break;
+        zoom = Math.max(0.3, zoom * room / needed);
+        inner.style.zoom = zoom;
+      }
+      card.style.height = target + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    $('avatar') && $('avatar').addEventListener('load', fit);
+    return h;
+  }
+
   /* ===== Hilfen ============================================================ */
   var ICONS = {
     mail: '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
@@ -309,7 +473,16 @@
     var layout = oneOf('layout', ['card', 'row', 'badge']);
     var d = { name: str('name', 60), title: str('title', 60), text: str('text', 160), email: email(), phone: phone(), github: github(), site: website() };
 
-    card.className = 'card layout-' + layout + ' theme-' + oneOf('theme', ['dark', 'light', 'sand']) + ' bg-' + oneOf('bg', ['grid', 'glow', 'beams', 'logo', 'plain']);
+    card.className = ['card', 'layout-' + layout,
+      'theme-' + oneOf('theme', ['dark', 'light', 'sand']),
+      'bg-' + oneOf('bg', ['grid', 'glow', 'beams', 'logo', 'plain']),
+      'shape-' + oneOf('shape', ['rounded', 'circle', 'square']),
+      'align-' + oneOf('align', ['center', 'left']),
+      'name-' + oneOf('namestyle', ['white', 'gradient']),
+      raw('border') === '0' ? 'no-border' : '',
+      raw('footer') === '0' ? 'no-foot' : ''].join(' ').trim();
+    var logo = parseInt(raw('logosize'), 10);
+    if (!isNaN(logo)) card.style.setProperty('--avatar', Math.min(240, Math.max(24, logo)) + 'px');
     var r = parseInt(raw('radius'), 10);
     card.style.setProperty('--radius', (isNaN(r) ? 22 : Math.min(48, Math.max(0, r))) + 'px');
     var accent = color('accent');
@@ -369,6 +542,42 @@
 
     document.title = (d.name || 'Visitenkarte') + (d.title ? ' — ' + d.title : '');
     $('stage').hidden = false;
+    return setupSize(card, layout);
+  }
+
+  /* ===== Sperrbild ========================================================= */
+  // Zeigt bewusst keine Kontaktdaten aus der URL an.
+  function renderLocked(host) {
+    var card = $('card');
+    var layout = oneOf('layout', ['card', 'row', 'badge']);
+    card.className = 'card locked layout-' + layout + ' theme-dark bg-grid';
+    card.style.setProperty('--radius', intIn(raw('radius'), 0, 48, 22) + 'px');
+
+    var request = REQUEST_URL + '?title=' + encodeURIComponent('Freischaltung Visitenkarte: ' + (host || 'Domain'))
+      + '&body=' + encodeURIComponent('Bitte schalte diese Domain für die Visitenkarte frei:\n\n' + (host || '(bitte eintragen)') + '\n\nWofür sie genutzt werden soll:\n');
+    $('inner').innerHTML =
+      '<div class="testcard"><img src="assets/img/logo-192.png" alt=""></div>' +
+      '<div class="lock-body">' +
+        '<h1 class="lock-title">Domain nicht freigeschaltet</h1>' +
+        '<p class="lock-text"></p>' +
+        '<div class="lock-actions">' +
+          '<a data-request target="_blank" rel="noopener noreferrer">Freischaltung anfragen</a>' +
+          '<a href="https://thecraftedtech.github.io/" target="_blank" rel="noopener">Zur Website</a>' +
+        '</div>' +
+      '</div>';
+    var text = card.querySelector('.lock-text');
+    if (host) {
+      var b = document.createElement('b');
+      b.textContent = host;
+      text.appendChild(b);
+      text.appendChild(document.createTextNode(' darf diese Visitenkarte nicht einbinden.'));
+    } else {
+      text.textContent = 'Die einbindende Seite konnte nicht erkannt werden.';
+    }
+    card.querySelector('[data-request]').href = request;
+    document.title = 'Domain nicht freigeschaltet';
+    $('stage').hidden = false;
+    return setupSize(card, layout);
   }
 
   function downloadVCard(d) {
@@ -428,24 +637,39 @@
 
     function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
+    function sizes() {
+      var w = parseSize(form.elements.width.value, 160, 1200), h = parseSize(form.elements.height.value, 56, 1600);
+      var base = LAYOUT_WIDTH[form.elements.layout.value] * Math.max(1, form.elements.scale.value / 100);
+      return {
+        width: !w ? 'width:100%;max-width:' + (Math.round(base) + 4) + 'px'
+          : w.unit === '%' ? 'width:' + w.n + '%' : 'width:100%;max-width:' + (w.n + 4) + 'px',
+        height: h
+      };
+    }
+
     function outputs() {
       var url = PUBLIC_URL + params();
-      var layout = form.elements.layout.value;
-      var width = { card: 404, row: 644, badge: 464 }[layout];
+      var size = sizes(), h = size.height;
+      var height = !h ? measured + 'px' : h.unit === '%' ? h.n + '%' : (h.n + 4) + 'px';
       var who = form.elements.name.value.trim() || 'TheCraftedTech';
-      var iframe = '<iframe src="' + esc(url) + '"\n        title="Visitenkarte von ' + esc(who) + '" loading="lazy" allow="clipboard-write"\n        style="border:0;width:100%;max-width:' + width + 'px;height:' + measured + 'px"></iframe>';
+      var note = h && h.unit === '%' ? '<!-- Höhe in %: Das umgebende Element braucht eine feste Höhe. -->\n' : '';
+      var iframe = note + '<iframe src="' + esc(url) + '"\n        title="Visitenkarte von ' + esc(who) + '" loading="lazy" allow="clipboard-write"\n        referrerpolicy="strict-origin-when-cross-origin"\n        style="border:0;' + size.width + ';height:' + height + '"></iframe>';
       $('outLink').value = url;
       $('outFrame').value = iframe;
-      $('outAuto').value = iframe + '\n<script>\naddEventListener("message", function (e) {\n  if (e.origin !== "' + new URL(PUBLIC_URL).origin + '" || !e.data || e.data.type !== "tct-card") return;\n  document.querySelectorAll("iframe").forEach(function (f) {\n    if (f.contentWindow === e.source) f.style.height = e.data.height + "px";\n  });\n});\n<\/script>';
+      $('outAuto').value = h ? 'Nicht nötig: Du hast eine feste Höhe eingestellt. Nimm den Code oben.' : iframe + '\n<script>\naddEventListener("message", function (e) {\n  if (e.origin !== "' + new URL(PUBLIC_URL).origin + '" || !e.data || e.data.type !== "tct-card") return;\n  document.querySelectorAll("iframe").forEach(function (f) {\n    if (f.contentWindow === e.source) f.style.height = e.data.height + "px";\n  });\n});\n<\/script>';
     }
 
     var timer;
     function update() {
       $('radiusOut').textContent = form.elements.radius.value + ' px';
+      $('scaleOut').textContent = form.elements.scale.value + ' %';
       clearTimeout(timer);
       timer = setTimeout(function () {
-        var s = params();
-        frame.style.maxWidth = { card: '404px', row: '644px', badge: '464px' }[form.elements.layout.value];
+        var s = params(), size = sizes(), h = size.height;
+        if (form.elements.locked.checked) s += (s ? '&' : '?') + 'locked=1';
+        frame.style.cssText = size.width;
+        if (h) frame.style.height = (h.unit === '%' ? h.n * 5 : h.n + 4) + 'px';   // % bezogen auf 500 px Vorschau
+        else frame.style.height = measured + 'px';
         frame.src = location.pathname + (s || '?');
         outputs();
       }, 200);
@@ -453,11 +677,17 @@
 
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'tct-card') return;
+      if (sizes().height || form.elements.locked.checked) {
+        if (!sizes().height) frame.style.height = e.data.height + 'px';
+        return;
+      }
       measured = e.data.height;
       frame.style.height = measured + 'px';
       outputs();
     });
+    $('domainList').textContent = ALLOWED_DOMAINS.join(', ');
     form.addEventListener('input', update);
+    form.addEventListener('change', update);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
       btn.addEventListener('click', function () {
@@ -471,12 +701,15 @@
   }
 
   /* ===== Start ============================================================= */
-  if (q.has('builder')) {
+  var blocked = blockedDomain();
+  if (q.has('builder') && (!embedded || blocked === null)) {
     runBuilder();
   } else {
-    if (window.parent === window) document.documentElement.classList.add('standalone');
-    renderCard();
-    reportHeight();
+    if (!embedded) document.documentElement.classList.add('standalone');
+    // locked=1 erzwingt das Sperrbild (nur für die Vorschau im Konfigurator).
+    var size = blocked !== null ? renderLocked(blocked) : q.get('locked') === '1' ? renderLocked('beispiel-domain.de') : renderCard();
+    // Bei Höhe in % bestimmt die einbettende Seite die Höhe – dann nichts melden (sonst Endlosschleife).
+    if (!(size && size.unit === '%')) reportHeight();
   }
 })();
 </script>
