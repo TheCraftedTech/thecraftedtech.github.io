@@ -15,6 +15,7 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
 | 404 | `404.html` | Eigene „Nicht gefunden“-Seite |
+| Visitenkarte | `karte.html` | Einbettbare digitale Visitenkarte (siehe unten) |
 
 Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 
@@ -42,6 +43,36 @@ Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 ├── 404.html · sitemap.xml · robots.txt
 └── README.md
 ```
+
+## Digitale Visitenkarte
+
+`karte.html` ist eine eigenständige Datei, die sich per URL-Parametern anpassen und auf anderen Websites per `<iframe>` einbinden lässt.
+
+**Konfigurator mit Vorschau und fertigem Einbett-Code:** <https://thecraftedtech.github.io/karte.html?builder>
+
+```html
+<iframe src="https://thecraftedtech.github.io/karte.html?layout=row&title=Technische+Betreuung"
+        title="Visitenkarte von TheCraftedTech" loading="lazy" allow="clipboard-write"
+        style="border:0;width:100%;max-width:644px;height:300px"></iframe>
+```
+
+| Parameter | Werte | Standard |
+| --- | --- | --- |
+| `layout` | `card`, `row`, `badge` | `card` |
+| `theme` | `dark`, `light`, `sand` | `dark` |
+| `bg` | `grid`, `glow`, `beams`, `logo`, `plain` | `grid` |
+| `accent`, `accent2` | Hex-Farbe ohne `#` | `ffa51f`, `3b82ff` |
+| `radius` | `0`–`48` (px) | `22` |
+| `name`, `title`, `text` | Freitext | `TheCraftedTech`, `Technische Betreuung`, leer |
+| `email`, `phone` | Adresse bzw. Nummer | leer |
+| `website` | `https`-Adresse | `thecraftedtech.github.io` |
+| `github` | Benutzername | `TheCraftedTech` |
+| `avatar` | `logo`, `github`, `none`, Dateiname aus `assets/img/`, `https`-URL (nur erlaubte Hosts) | `logo` |
+| `vcard` | `1` / `0` – Button „Kontakt speichern“ | `1` |
+
+Ein leerer Wert blendet das Feld aus (z. B. `&github=`).
+
+**Hinweis zu Missbrauch:** Wer die Adresse kennt, kann eigene Parameter setzen. In `karte.html` lässt sich mit `ALLOWED_EMAILS` festlegen, welche E-Mail-Adressen angezeigt werden dürfen. Eine GitHub-README unterstützt keine iframes; dort stattdessen verlinken.
 
 ## Lokal ansehen
 

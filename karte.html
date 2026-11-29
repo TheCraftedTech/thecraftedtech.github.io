@@ -1,0 +1,484 @@
+<!doctype html>
+<!--
+  Digitale Visitenkarte von TheCraftedTech — eine Datei, gesteuert über URL-Parameter.
+
+  Konfigurator:  karte.html?builder
+  Beispiel:      karte.html?title=Technische+Betreuung&layout=row&bg=beams&radius=24
+
+  Parameter (alle optional; leerer Wert = Feld ausblenden, z. B. &github=)
+    layout    card | row | badge                       (Standard: card)
+    theme     dark | light | sand                      (Standard: dark)
+    bg        grid | glow | beams | logo | plain       (Standard: grid)
+    accent    Hex-Farbe ohne #, z. B. ff3b2f
+    accent2   zweite Hex-Farbe für den Verlauf
+    radius    Eckenradius in px, 0–48                  (Standard: 22)
+    name      Name                                     (Standard: TheCraftedTech)
+    title     Rolle, z. B. Technische Betreuung
+    text      kurzer Zusatztext
+    email     E-Mail-Adresse
+    phone     Telefonnummer
+    website   Webadresse (nur https)
+    github    GitHub-Benutzername
+    avatar    logo | github | none | Dateiname aus assets/img | https-URL (erlaubte Hosts)
+    vcard     1 = Button „Kontakt speichern“, 0 = aus   (Standard: 1)
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitenkarte — TheCraftedTech</title>
+<meta name="description" content="Digitale Visitenkarte von TheCraftedTech.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/logo-192.png">
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; font-display: swap; src: url(assets/fonts/jakarta.woff2) format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(assets/fonts/plex-mono-400.woff2) format('woff2'); }
+
+  /* Kein color-scheme setzen: sonst malt der Browser im iframe einen deckenden Hintergrund. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  svg.fill { fill: currentColor; stroke: none; }
+
+  /* ---------- Themes ---------- */
+  .card {
+    --radius: 22px; --accent: #ffa51f; --accent2: #3b82ff;
+    --bg: #0d0f14; --fg: #f4f5f7; --dim: #9aa0ab; --line: #262b36; --field: rgba(7,8,11,.55); --gridline: #1e222b;
+  }
+  .card.theme-light { --bg: #ffffff; --fg: #10131a; --dim: #5a6270; --line: #dde1e8; --field: rgba(244,245,248,.85); --gridline: #e8ebf0; }
+  .card.theme-sand  { --bg: #e3d2ae; --fg: #241d12; --dim: #66583e; --line: #c9b58c; --field: rgba(255,250,238,.62); --gridline: #d5c197; }
+
+  /* ---------- Karte ---------- */
+  .card {
+    position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 400px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 24px 18px; text-align: center;
+  }
+  .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .bg::before, .bg::after { content: ""; position: absolute; inset: 0; }
+  .bg-glow .bg::before, .bg-grid .bg::before {
+    background:
+      radial-gradient(320px 220px at 0% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+      radial-gradient(340px 260px at 100% 100%, color-mix(in srgb, var(--accent2) 24%, transparent), transparent 70%);
+  }
+  .bg-grid .bg::after {
+    background-image: linear-gradient(var(--gridline) 1px, transparent 1px), linear-gradient(90deg, var(--gridline) 1px, transparent 1px);
+    background-size: 32px 32px; opacity: .75;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%);
+  }
+  .bg-beams .bg::before {
+    background:
+      conic-gradient(from 150deg at 18% -6%, transparent 0 8deg, color-mix(in srgb, var(--accent) 45%, transparent) 22deg, transparent 36deg),
+      conic-gradient(from 162deg at 50% -6%, transparent 0 6deg, color-mix(in srgb, var(--accent2) 36%, transparent) 18deg, transparent 30deg),
+      conic-gradient(from 174deg at 82% -6%, transparent 0 8deg, color-mix(in srgb, var(--accent) 38%, transparent) 22deg, transparent 36deg);
+    -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 90%); mask-image: linear-gradient(180deg, #000 20%, transparent 90%);
+  }
+  .bg-logo .bg::before { inset: -30px; background: url(assets/img/logo-512.png) center / cover; filter: blur(14px) saturate(1.2); }
+  .bg-logo .bg::after { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+
+  .avatar { width: 104px; height: 104px; border-radius: min(var(--radius), 30px); object-fit: cover; display: block; margin: 0 auto 16px; border: 2px solid color-mix(in srgb, var(--fg) 14%, transparent); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+  .role { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); overflow-wrap: anywhere; }
+  .theme-light .role, .theme-sand .role { color: color-mix(in srgb, var(--accent) 62%, #000); }
+  .name { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; overflow-wrap: anywhere; }
+  .text { margin: 8px auto 0; max-width: 34ch; font-size: 14px; color: var(--dim); overflow-wrap: anywhere; }
+
+  .contacts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+  .contacts li { display: flex; align-items: stretch; gap: 6px; }
+  .contacts a, .copy { border: 1px solid var(--line); background: var(--field); border-radius: min(var(--radius), 12px); transition: border-color .15s, transform .15s; }
+  .contacts a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 13px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 500; }
+  .contacts a svg { font-size: 17px; color: var(--accent); }
+  .theme-light .contacts a svg, .theme-sand .contacts a svg { color: color-mix(in srgb, var(--accent) 62%, #000); }
+  .contacts a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .contacts a:hover, .copy:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .copy { width: 42px; color: var(--dim); cursor: pointer; display: grid; place-items: center; font-size: 16px; padding: 0; }
+  .copy.done { color: #16a34a; border-color: #16a34a; }
+
+  .save { margin-top: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 14px; border: 0; border-radius: min(var(--radius), 12px); cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--on-accent, #0a0b0e); background: var(--accent); transition: filter .15s, transform .15s; }
+  .theme-light .save, .theme-sand .save { color: #fff; background: var(--fg); }
+  .save:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .foot { display: block; margin-top: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; color: var(--dim); text-decoration: none; text-align: center; }
+  .foot:hover { color: var(--fg); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Layout: row ---------- */
+  .layout-row { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 22px; align-items: center; padding: 22px 22px 14px; }
+  .layout-row .contacts { margin-top: 0; }
+  .layout-row .foot { grid-column: 1 / -1; }
+  .layout-row.no-contacts { grid-template-columns: 1fr; }
+  @media (max-width: 500px) { .layout-row { grid-template-columns: 1fr; } .layout-row .contacts { margin-top: 18px; } }
+
+  /* ---------- Layout: badge (schmal, z. B. für Footer) ---------- */
+  .layout-badge { max-width: 460px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; }
+  .layout-badge .avatar { width: 46px; height: 46px; margin: 0; border-radius: min(var(--radius), 13px); box-shadow: none; }
+  .layout-badge .head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+  .layout-badge .who { flex: 1; min-width: 0; }
+  .layout-badge .role { font-size: 10.5px; margin: 0; }
+  .layout-badge .name { font-size: 16px; }
+  .layout-badge .role, .layout-badge .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layout-badge .text, .layout-badge .copy, .layout-badge .save, .layout-badge .foot { display: none; }
+  .layout-badge .contacts { display: flex; margin: 0; gap: 6px; }
+  .layout-badge .contacts a { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .layout-badge .contacts a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- direkt geöffnet (nicht im iframe) ---------- */
+  html.standalone body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(700px 420px at 10% 0%, rgba(255,165,31,.14), transparent 70%), radial-gradient(700px 480px at 100% 100%, rgba(59,130,255,.14), transparent 70%), #07080b; }
+  html.standalone .stage { width: 100%; display: flex; justify-content: center; }
+  html.standalone .card { box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+  .stage { display: flex; justify-content: center; padding: 2px; }
+
+  /* ---------- Konfigurator ---------- */
+  html.builder body { background: #07080b; color: #f4f5f7; display: block; min-height: 100vh; }
+  .b { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  .b h1 { margin: 0 0 6px; font-size: 30px; font-weight: 800; }
+  .b > p { margin: 0 0 28px; color: #9aa0ab; }
+  .b a { color: #ffa51f; }
+  .b-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .b-grid { grid-template-columns: 1fr; } }
+  .panel { background: #11141a; border: 1px solid #262b36; border-radius: 18px; padding: 20px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fields label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: #9aa0ab; min-width: 0; }
+  .fields label.wide { grid-column: 1 / -1; }
+  .fields input, .fields select, .out textarea { width: 100%; background: #0a0c11; border: 1px solid #2a303c; border-radius: 10px; color: #f4f5f7; padding: 9px 11px; font: inherit; font-size: 14px; }
+  .fields input[type=color] { height: 41px; padding: 4px; cursor: pointer; }
+  .fields input[type=range] { padding: 0; accent-color: #ffa51f; height: 41px; }
+  .preview { border: 1px dashed #2a303c; border-radius: 16px; padding: 18px; background: repeating-conic-gradient(#10131a 0 25%, #0b0d12 0 50%) 0 0 / 22px 22px; }
+  .preview iframe { display: block; width: 100%; border: 0; margin: 0 auto; height: 460px; }
+  .out { margin-top: 18px; }
+  .out h2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 14px; }
+  .out textarea { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; resize: vertical; margin-bottom: 14px; }
+  .out button { background: #f4f5f7; color: #0a0b0e; border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- ================= Karte ================= -->
+<div class="stage" id="stage" hidden>
+  <article class="card" id="card">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="head">
+      <img class="avatar" id="avatar" alt="" width="104" height="104">
+      <div class="who">
+        <p class="role" id="role"></p>
+        <h1 class="name" id="name"></h1>
+        <p class="text" id="text"></p>
+      </div>
+    </div>
+    <div class="side" id="side">
+      <ul class="contacts" id="contacts"></ul>
+      <button type="button" class="save" id="save"></button>
+    </div>
+    <a class="foot" href="https://thecraftedtech.github.io/" target="_blank" rel="noopener">thecraftedtech.github.io</a>
+  </article>
+</div>
+
+<!-- ================= Konfigurator ================= -->
+<main class="b" id="builder" hidden>
+  <h1>Visitenkarten-Konfigurator</h1>
+  <p>Felder ausfüllen, Vorschau prüfen, Code kopieren. Leere Felder werden nicht angezeigt. <a href="index.html">Zur Startseite</a></p>
+  <div class="b-grid">
+    <form class="panel" id="form" autocomplete="off">
+      <div class="fields">
+        <label>Layout<select name="layout"><option value="card">Karte (hochkant)</option><option value="row">Quer</option><option value="badge">Badge (schmal)</option></select></label>
+        <label>Theme<select name="theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="sand">Sand (Logo)</option></select></label>
+        <label>Hintergrund<select name="bg"><option value="grid">Raster</option><option value="glow">Verlauf</option><option value="beams">Strahler</option><option value="logo">Logo unscharf</option><option value="plain">Einfarbig</option></select></label>
+        <label><span>Eckenradius: <span id="radiusOut"></span></span><input type="range" name="radius" min="0" max="48"></label>
+        <label>Akzentfarbe<input type="color" name="accent"></label>
+        <label>Zweite Farbe<input type="color" name="accent2"></label>
+        <label class="wide">Titel / Rolle<input name="title" maxlength="60"></label>
+        <label class="wide">Name<input name="name" maxlength="60"></label>
+        <label class="wide">Zusatztext<input name="text" maxlength="160"></label>
+        <label class="wide">E-Mail<input name="email" type="email" maxlength="100"></label>
+        <label>Telefon<input name="phone" maxlength="30"></label>
+        <label>GitHub-Name<input name="github" maxlength="39"></label>
+        <label class="wide">Website<input name="website" maxlength="200"></label>
+        <label>Profilbild<select name="avatar"><option value="logo">Logo</option><option value="github">GitHub-Profilbild</option><option value="none">Kein Bild</option></select></label>
+        <label>„Kontakt speichern“<select name="vcard"><option value="1">anzeigen</option><option value="0">ausblenden</option></select></label>
+      </div>
+    </form>
+    <div>
+      <div class="preview"><iframe id="preview" title="Vorschau der Visitenkarte" allow="clipboard-write"></iframe></div>
+      <div class="panel out">
+        <h2>Direkter Link <button type="button" data-copy="outLink">Kopieren</button></h2>
+        <textarea id="outLink" rows="2" readonly></textarea>
+        <h2>Einbetten (nur iframe) <button type="button" data-copy="outFrame">Kopieren</button></h2>
+        <textarea id="outFrame" rows="4" readonly></textarea>
+        <h2>Einbetten mit automatischer Höhe <button type="button" data-copy="outAuto">Kopieren</button></h2>
+        <textarea id="outAuto" rows="9" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Einstellungen ===================================================== */
+  var PUBLIC_URL = 'https://thecraftedtech.github.io/karte.html';
+
+  var DEFAULTS = {
+    layout: 'card', theme: 'dark', bg: 'grid', radius: '22', accent: 'ffa51f', accent2: '3b82ff',
+    name: 'TheCraftedTech', title: 'Technische Betreuung', text: '',
+    email: '', phone: '', website: 'thecraftedtech.github.io', github: 'TheCraftedTech',
+    avatar: 'logo', vcard: '1'
+  };
+
+  // Schutz vor Missbrauch: Wer die URL kennt, kann eigene Parameter setzen.
+  // Trage hier deine Adressen ein, dann zeigt die Karte NUR diese an (leer = jede erlaubt).
+  var ALLOWED_EMAILS = [];                       // z. B. ['kontakt@example.org']
+  // Externe Profilbilder nur von diesen Hosts:
+  var IMAGE_HOSTS = ['thecraftedtech.github.io', 'avatars.githubusercontent.com'];
+
+  /* ===== Parameter lesen und prüfen ======================================== */
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+
+  function raw(key) { return q.has(key) ? q.get(key).trim() : DEFAULTS[key]; }
+  function oneOf(key, list) { var v = raw(key); return list.indexOf(v) > -1 ? v : DEFAULTS[key]; }
+  function str(key, max) { return raw(key).slice(0, max); }
+  function color(key) {
+    var v = raw(key).replace(/^#/, '');
+    return '#' + (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : DEFAULTS[key]);
+  }
+  // Dunkle oder weiße Schrift, je nachdem, was auf der Farbe besser lesbar ist.
+  function textOn(hex) {
+    var h = hex.slice(1);
+    if (h.length === 3) h = h.replace(/./g, '$&$&');
+    var c = [0, 2, 4].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) > 0.18 ? '#0a0b0e' : '#ffffff';
+  }
+  function email() {
+    var v = raw('email');
+    if (!/^[A-Za-z0-9._+-]{1,64}@[A-Za-z0-9.-]{1,80}\.[A-Za-z]{2,}$/.test(v)) return '';
+    if (ALLOWED_EMAILS.length && ALLOWED_EMAILS.map(function (a) { return a.toLowerCase(); }).indexOf(v.toLowerCase()) < 0) return '';
+    return v;
+  }
+  function phone() { var v = raw('phone'); return /^\+?[0-9 ()\/-]{3,30}$/.test(v) ? v : ''; }
+  function github() { var v = raw('github').replace(/^@/, ''); return /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(v) ? v : ''; }
+  function website() {
+    var v = raw('website');
+    if (!v) return null;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+    try {
+      var u = new URL(v);
+      return (u.protocol === 'https:' && !u.username && !u.password && u.hostname.indexOf('.') > 0) ? u : null;
+    } catch (e) { return null; }
+  }
+  function avatarSrc(gh) {
+    var v = raw('avatar');
+    if (v === 'none' || v === '') return '';
+    if (v === 'github') return gh ? 'https://github.com/' + gh + '.png?size=256' : 'assets/img/logo-512.png';
+    if (/^[A-Za-z0-9_-]+\.(png|jpe?g|webp|svg)$/i.test(v)) return 'assets/img/' + v;
+    try {
+      var u = new URL(v);
+      if (u.protocol === 'https:' && IMAGE_HOSTS.indexOf(u.hostname) > -1) return u.href;
+    } catch (e) { /* fällt auf das Logo zurück */ }
+    return 'assets/img/logo-512.png';
+  }
+
+  /* ===== Hilfen ============================================================ */
+  var ICONS = {
+    mail: '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
+    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    github: '<svg class="fill" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',
+    save: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M19 8v6M22 11h-6"/><circle cx="9" cy="7" r="4"/></svg>'
+  };
+
+  function copyText(value) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = value; ta.style.cssText = 'position:fixed;top:-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject();
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(value).catch(fallback);
+    return fallback();
+  }
+
+  /* ===== Karte aufbauen ==================================================== */
+  function renderCard() {
+    var card = $('card');
+    var layout = oneOf('layout', ['card', 'row', 'badge']);
+    var d = { name: str('name', 60), title: str('title', 60), text: str('text', 160), email: email(), phone: phone(), github: github(), site: website() };
+
+    card.className = 'card layout-' + layout + ' theme-' + oneOf('theme', ['dark', 'light', 'sand']) + ' bg-' + oneOf('bg', ['grid', 'glow', 'beams', 'logo', 'plain']);
+    var r = parseInt(raw('radius'), 10);
+    card.style.setProperty('--radius', (isNaN(r) ? 22 : Math.min(48, Math.max(0, r))) + 'px');
+    var accent = color('accent');
+    card.style.setProperty('--accent', accent);
+    card.style.setProperty('--on-accent', textOn(accent));
+    card.style.setProperty('--accent2', color('accent2'));
+
+    // Texte ausschließlich über textContent setzen (kein HTML aus der URL).
+    [['role', d.title], ['name', d.name], ['text', d.text]].forEach(function (p) { $(p[0]).textContent = p[1]; $(p[0]).hidden = !p[1]; });
+
+    var img = $('avatar'), src = avatarSrc(d.github);
+    img.hidden = !src;
+    if (src) {
+      img.alt = d.name ? 'Profilbild von ' + d.name : 'Profilbild';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { img.onerror = null; img.src = 'assets/img/logo-512.png'; };
+      img.src = src;
+    }
+
+    var rows = [];
+    if (d.email) rows.push({ icon: 'mail', label: d.email, href: 'mailto:' + d.email, copy: d.email });
+    if (d.phone) rows.push({ icon: 'phone', label: d.phone, href: 'tel:' + d.phone.replace(/[^0-9+]/g, ''), copy: d.phone });
+    if (d.site) rows.push({ icon: 'web', label: (d.site.host + d.site.pathname + d.site.search).replace(/\/$/, ''), href: d.site.href });
+    if (d.github) rows.push({ icon: 'github', label: 'github.com/' + d.github, href: 'https://github.com/' + d.github });
+
+    var list = $('contacts');
+    list.textContent = '';
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = row.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = row.label;
+      a.innerHTML = ICONS[row.icon];
+      var span = document.createElement('span'); span.textContent = row.label; a.appendChild(span);
+      li.appendChild(a);
+      if (row.copy) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'copy'; b.innerHTML = ICONS.copy;
+        b.setAttribute('aria-label', row.label + ' kopieren'); b.title = 'Kopieren';
+        b.addEventListener('click', function () {
+          copyText(row.copy).then(function () {
+            b.classList.add('done'); b.innerHTML = ICONS.check;
+            setTimeout(function () { b.classList.remove('done'); b.innerHTML = ICONS.copy; }, 1500);
+          }, function () {});
+        });
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    });
+    list.hidden = !rows.length;
+
+    var save = $('save');
+    save.hidden = raw('vcard') === '0' || !(d.name && rows.length);
+    save.innerHTML = ICONS.save + '<span>Kontakt speichern</span>';
+    save.addEventListener('click', function () { downloadVCard(d); });
+    $('side').hidden = list.hidden && save.hidden;
+    card.classList.toggle('no-contacts', $('side').hidden);
+
+    document.title = (d.name || 'Visitenkarte') + (d.title ? ' — ' + d.title : '');
+    $('stage').hidden = false;
+  }
+
+  function downloadVCard(d) {
+    var esc = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([;,])/g, '\\$1'); };
+    var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + esc(d.name) + ';;;;', 'FN:' + esc(d.name)];
+    if (d.title) lines.push('TITLE:' + esc(d.title));
+    if (d.email) lines.push('EMAIL;TYPE=INTERNET:' + esc(d.email));
+    if (d.phone) lines.push('TEL:' + esc(d.phone));
+    if (d.site) lines.push('URL:' + d.site.href);
+    if (d.github) lines.push('URL:https://github.com/' + d.github);
+    lines.push('END:VCARD');
+    var url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' }));
+    var a = document.createElement('a');
+    a.href = url; a.download = (d.name.replace(/[^\wäöüÄÖÜß-]+/g, '_') || 'kontakt') + '.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ===== Höhe an die einbettende Seite melden ============================== */
+  function reportHeight() {
+    if (window.parent === window) return;
+    var send = function () {
+      // Übertragen wird nur die Höhe, keine Inhalte – daher ist '*' als Ziel unkritisch.
+      window.parent.postMessage({ type: 'tct-card', height: Math.ceil($('stage').getBoundingClientRect().height) }, '*');
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(send).observe($('stage'));
+    window.addEventListener('load', send);
+    send();
+  }
+
+  /* ===== Konfigurator ====================================================== */
+  function runBuilder() {
+    document.documentElement.classList.add('builder');
+    document.title = 'Visitenkarten-Konfigurator — TheCraftedTech';
+    $('builder').hidden = false;
+    var form = $('form'), frame = $('preview'), measured = 420;
+
+    Object.keys(DEFAULTS).forEach(function (k) {
+      var el = form.elements[k];
+      if (!el) return;
+      var v = q.has(k) ? q.get(k) : DEFAULTS[k];
+      el.value = el.type === 'color' ? color(k) : v;
+    });
+
+    function params() {
+      var p = new URLSearchParams();
+      Object.keys(DEFAULTS).forEach(function (k) {
+        var el = form.elements[k];
+        if (!el) return;
+        var v = el.value.trim();
+        if (el.type === 'color') v = v.replace('#', '');
+        if (v !== DEFAULTS[k]) p.set(k, v);
+      });
+      var s = p.toString();
+      return s ? '?' + s : '';
+    }
+
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+    function outputs() {
+      var url = PUBLIC_URL + params();
+      var layout = form.elements.layout.value;
+      var width = { card: 404, row: 644, badge: 464 }[layout];
+      var who = form.elements.name.value.trim() || 'TheCraftedTech';
+      var iframe = '<iframe src="' + esc(url) + '"\n        title="Visitenkarte von ' + esc(who) + '" loading="lazy" allow="clipboard-write"\n        style="border:0;width:100%;max-width:' + width + 'px;height:' + measured + 'px"></iframe>';
+      $('outLink').value = url;
+      $('outFrame').value = iframe;
+      $('outAuto').value = iframe + '\n<script>\naddEventListener("message", function (e) {\n  if (e.origin !== "' + new URL(PUBLIC_URL).origin + '" || !e.data || e.data.type !== "tct-card") return;\n  document.querySelectorAll("iframe").forEach(function (f) {\n    if (f.contentWindow === e.source) f.style.height = e.data.height + "px";\n  });\n});\n<\/script>';
+    }
+
+    var timer;
+    function update() {
+      $('radiusOut').textContent = form.elements.radius.value + ' px';
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var s = params();
+        frame.style.maxWidth = { card: '404px', row: '644px', badge: '464px' }[form.elements.layout.value];
+        frame.src = location.pathname + (s || '?');
+        outputs();
+      }, 200);
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'tct-card') return;
+      measured = e.data.height;
+      frame.style.height = measured + 'px';
+      outputs();
+    });
+    form.addEventListener('input', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        copyText($(btn.getAttribute('data-copy')).value).then(function () {
+          btn.textContent = 'Kopiert ✓';
+          setTimeout(function () { btn.textContent = 'Kopieren'; }, 1500);
+        }, function () { $(btn.getAttribute('data-copy')).select(); });
+      });
+    });
+    update();
+  }
+
+  /* ===== Start ============================================================= */
+  if (q.has('builder')) {
+    runBuilder();
+  } else {
+    if (window.parent === window) document.documentElement.classList.add('standalone');
+    renderCard();
+    reportHeight();
+  }
+})();
+</script>
+</body>
+</html>
