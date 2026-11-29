@@ -13,6 +13,7 @@
   Parameter (alle optional)
     name, title, text   Name, Rolle, kurzer Zusatztext (leerer Wert = ausblenden)
     avatar    logo | github | none | Dateiname aus assets/img | https-Adresse eines Bildes
+    logolink  Klick aufs Bild: 1 = Website der Karte, oder eine https-Adresse (Standard: 0 = aus)
     vcard     1 = Button „Kontakt speichern“           (Standard: 0 = aus)
     f         ein Feld, mehrfach verwendbar; die Reihenfolge zählt:  f=typ:Wert|Beschriftung
               Typen: email, phone, whatsapp, website, link, github, instagram, youtube, linkedin,
@@ -87,6 +88,9 @@
           <label>Button „Kontakt speichern“<select name="vcard"><option value="0">ausblenden</option><option value="1">anzeigen</option></select></label>
           <label class="wide" id="avatarRow" hidden>Bild-Adresse<input name="avatarUrl" maxlength="300" placeholder="https://beispiel.de/foto.jpg" inputmode="url"></label>
           <p class="fwarn wide" id="avatarWarn" role="status" hidden></p>
+          <label class="wide">Klick aufs Bild<select name="logolink"><option value="0">tut nichts</option><option value="1">öffnet die Website der Karte</option><option value="own">öffnet einen eigenen Link</option></select></label>
+          <label class="wide" id="logolinkRow" hidden>Link-Adresse<input name="logolinkUrl" maxlength="300" placeholder="https://beispiel.de" inputmode="url"></label>
+          <p class="fwarn wide" id="logolinkWarn" role="status" hidden></p>
         </div>
 
         <h2 class="block-title">Felder</h2>

@@ -47,6 +47,15 @@ svg.qr { display: block; width: 100%; height: auto; }
 .name { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; overflow-wrap: anywhere; }
 .text { margin: 8px auto 0; max-width: 34ch; font-size: 14px; color: var(--dim); overflow-wrap: anywhere; }
 
+/* Bild als Link */
+.avatar-link { display: block; flex: none; width: fit-content; max-width: 100%; border-radius: var(--avatar-radius, min(var(--radius), 30px)); transition: transform .15s, filter .15s; }
+.card .avatar-link { margin: 0 auto 16px; }
+.card .avatar-link .avatar { margin: 0; }
+.avatar-link:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+.card.align-left .avatar-link { margin-left: 0; }
+.card.layout-compact .avatar-link, .card.layout-square .avatar-link { margin-bottom: 10px; }
+.card.layout-badge .avatar-link { margin: 0; border-radius: var(--avatar-radius, min(var(--radius), 13px)); }
+
 /* ---------- Felder ---------- */
 .contacts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; text-align: left; }
 .contacts .link { display: flex; align-items: stretch; gap: 6px; min-width: 0; }

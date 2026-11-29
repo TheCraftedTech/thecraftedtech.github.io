@@ -10,7 +10,7 @@
   var DEFAULTS = {
     layout: 'card', theme: 'dark', bg: 'grid', style: 'boxes', radius: '22', accent: 'ffa51f', accent2: '3b82ff',
     bgcolor: '', textcolor: '', font: 'sans',
-    name: 'TheCraftedTech', title: 'Technische Betreuung', text: '', avatar: 'logo', vcard: '0',
+    name: 'TheCraftedTech', title: 'Technische Betreuung', text: '', avatar: 'logo', logolink: '0', vcard: '0',
     width: '', height: '', scale: '100', logosize: '', qrsize: '148', shape: 'rounded', align: 'center', namestyle: 'white', border: '1', footer: '1'
   };
   // Alte Einzelparameter; sie gelten, solange keine Feldliste (f=…) angegeben ist.
@@ -203,6 +203,16 @@
     return '';
   }
 
+  // Ziel beim Klick aufs Bild: '1' = erstes Website-Feld (sonst eigener Link), oder eine https-Adresse
+  function logoTarget(value, fields) {
+    if (value === '1') {
+      var field = fields.filter(function (f) { return f.type === 'website'; })[0] || fields.filter(function (f) { return f.type === 'link'; })[0];
+      return field ? field.href : '';
+    }
+    var u = value && value !== '0' ? httpsUrl(value) : null;
+    return u ? u.href : '';
+  }
+
   // Lesbare Query: ':', '@', '/' und ',' bleiben stehen.
   function query(params) {
     var out = [];
@@ -239,6 +249,7 @@
     m.avatar = avatarSrc(raw('avatar'), gh);
     m.avatarCustom = !!m.avatar && ['logo', 'github'].indexOf(raw('avatar')) < 0;
     m.fixed = FIXED[m.layout] || null;
+    m.logoLink = logoTarget(raw('logolink'), m.fields);
     m.showSave = raw('vcard') !== '0' && !!m.name && m.fields.some(function (f) { return !f.block; });
 
     // Link zur digitalen Karte (für QR-Codes)
@@ -380,16 +391,23 @@
     inner.textContent = '';
     var head = el('div', 'head'), who = el('div', 'who');
     if (m.avatar) {
-      var img = el('img', 'avatar');
+      var img = el('img', 'avatar'), picture = img;
+      if (m.logoLink) {
+        picture = el('a', 'avatar-link');
+        picture.href = m.logoLink; picture.target = '_blank'; picture.rel = 'noopener noreferrer';
+        picture.title = 'Website öffnen';
+        picture.setAttribute('aria-label', 'Website öffnen');
+        picture.appendChild(img);
+      }
       img.alt = m.name ? 'Profilbild von ' + m.name : 'Profilbild';
       img.referrerPolicy = 'no-referrer';
       img.onerror = function () {
         img.onerror = null;
-        if (m.avatarCustom) img.remove(); else img.src = 'assets/img/logo-512.png';
+        if (m.avatarCustom) picture.remove(); else img.src = 'assets/img/logo-512.png';
         window.dispatchEvent(new Event('resize'));          // Größe neu berechnen
       };
       img.src = m.avatar;
-      head.appendChild(img);
+      head.appendChild(picture);
     }
     // Texte ausschließlich über textContent setzen (kein HTML aus der URL).
     if (m.title) who.appendChild(el('p', 'role', m.title));

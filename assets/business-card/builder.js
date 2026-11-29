@@ -34,7 +34,11 @@
           form.elements[k + 'On'].checked = on;
           input.value = on ? fullHex(v) : (k === 'bgcolor' ? '#0d0f14' : '#f4f5f7');
         } else if (input.type === 'color') input.value = fullHex(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : C.DEFAULTS[k]);
-        else if (k === 'avatar') {
+        else if (k === 'logolink') {
+          var other = v !== '0' && v !== '1' && v !== '';
+          input.value = other ? 'own' : v || '0';
+          form.elements.logolinkUrl.value = other ? v : '';
+        } else if (k === 'avatar') {
           var own = ['logo', 'github', 'none'].indexOf(v) < 0;
           input.value = own ? 'own' : v;
           form.elements.avatarUrl.value = own ? v : '';
@@ -67,6 +71,7 @@
         if ((k === 'bgcolor' || k === 'textcolor') && !form.elements[k + 'On'].checked) return;
         var v = input.value.trim();
         if (k === 'avatar' && v === 'own') v = form.elements.avatarUrl.value.trim() || C.DEFAULTS.avatar;
+        if (k === 'logolink' && v === 'own') v = form.elements.logolinkUrl.value.trim() || C.DEFAULTS.logolink;
         if (input.type === 'color') v = v.replace('#', '');
         if (v !== C.DEFAULTS[k]) p.set(k, v);
       });
@@ -107,6 +112,19 @@
           if (!exportable) say('Wird auf der Karte angezeigt, fehlt aber im Bild-Export: Der Server erlaubt das nicht.');
         });
       });
+    }
+
+    /* ===== Klick aufs Bild ================================================= */
+    function checkLogoLink() {
+      var choice = form.elements.logolink.value, value = form.elements.logolinkUrl.value.trim(), warn = $('logolinkWarn'), text = '';
+      $('logolinkRow').hidden = choice !== 'own';
+      var entered = choice === 'own' ? value : choice;
+      var target = C.model(new URLSearchParams(params().toString())).logoLink;
+      if (choice !== '0' && form.elements.avatar.value === 'none') text = 'Ohne Profilbild gibt es nichts zum Anklicken.';
+      else if (choice === '1' && !target) text = 'Füge ein Feld „Website“ hinzu, dann wird das Bild anklickbar.';
+      else if (choice === 'own' && entered && !target) text = 'Nur Adressen, die mit https:// beginnen, sind möglich.';
+      warn.textContent = text;
+      warn.hidden = !text;
     }
 
     /* ===== Feldliste ======================================================= */
@@ -295,6 +313,7 @@
       form.elements.height.disabled = fixed;
       form.elements.height.placeholder = fixed ? 'fest durch Layout' : 'automatisch';
       checkAvatar();
+      checkLogoLink();
       clearTimeout(timer);
       timer = setTimeout(function () {
         var p = params(), size = sizes(), h = size.height;

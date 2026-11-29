@@ -108,6 +108,7 @@ Den passenden Code samt automatischer Höhe liefert der Konfigurator.
 | `name`, `title`, `text` | Freitext | `TheCraftedTech`, `Technische Betreuung`, leer |
 | `f` | ein Feld als `typ:Wert\|Beschriftung`, mehrfach; Reihenfolge zählt | Website und GitHub |
 | `avatar` | `logo`, `github`, `none`, Dateiname aus `assets/img/` oder `https`-Adresse eines Bildes | `logo` |
+| `logolink` | Klick aufs Bild: `1` öffnet das Website-Feld der Karte, oder eine `https`-Adresse | `0` |
 | `vcard` | `1` / `0`, Button „Kontakt speichern“ | `0` |
 | `layout` | `card`, `row`, `compact` (fest 560 × 280), `square` (fest 360 × 360), `badge` | `card` |
 | `theme` | `dark`, `light`, `sand` | `dark` |
