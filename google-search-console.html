@@ -1,0 +1,325 @@
+<!doctype html>
+<!--
+  Hilfsseite für die Google Search Console. Nicht verlinkt, nicht in der Sitemap, noindex.
+  Die Listen entstehen beim Öffnen aus den veröffentlichten Sitemaps und Seiten, es muss nichts gepflegt werden.
+  Weitere Projektseiten: Sitemap in der robots.txt eintragen (oder unten in SITEMAPS ergänzen).
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google Search Console - TheCraftedTech</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo-192.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  main { padding-block: 40px 0; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  h3 { font-size: 16px; margin: 22px 0 10px; color: var(--fg-dim); }
+  .intro { color: var(--fg-dim); max-width: 70ch; margin: 0; }
+  .box { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .box > p { margin: 0 0 14px; color: var(--fg-dim); font-size: 14.5px; }
+  .box ol { margin: 0; padding-left: 20px; color: var(--fg-dim); font-size: 15px; display: grid; gap: 6px; }
+  .box ol b { color: var(--fg); }
+  .box code { overflow-wrap: anywhere; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  .toolbar label { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--fg-dim); cursor: pointer; }
+  .b { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line-hi); background: var(--bg-2); color: var(--fg); text-decoration: none; white-space: nowrap; }
+  .b:hover { border-color: var(--fg-faint); }
+  .b.main { background: var(--fg); border-color: var(--fg); color: #0a0b0e; }
+  .b.done { border-color: var(--green, #6fcf3f); color: var(--green, #6fcf3f); }
+  .status { font-size: 14px; color: var(--fg-dim); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+  .row .text { flex: 1 1 320px; min-width: 0; }
+  .row .name { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .row .url { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--fg-dim); overflow-wrap: anywhere; }
+  .row .acts { display: flex; gap: 8px; }
+  .row input[type=checkbox] { width: 20px; height: 20px; accent-color: #6fcf3f; flex: none; cursor: pointer; }
+  .row.checked { opacity: .55; }
+  .row.checked .name { text-decoration: line-through; }
+  .when { font-size: 12px; color: var(--fg-faint); }
+  .warn { display: block; font-size: 12.5px; color: #ffb84d; }
+  .thumb { width: 74px; height: 48px; flex: none; object-fit: contain; border-radius: 8px; background: repeating-conic-gradient(#1b1f28 0 25%, #12151c 0 50%) 0 0 / 12px 12px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+  details[open] summary { margin-bottom: 14px; }
+  .empty { color: var(--fg-dim); font-size: 14.5px; }
+  .end { margin: 48px 0; color: var(--fg-faint); font-size: 13px; }
+  @media (max-width: 560px) { .row .text { flex-basis: calc(100% - 100px); } .box { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<main class="wrap">
+  <a class="brand" href="index.html"><img src="assets/img/logo-96.webp" alt="" width="36" height="36"> TheCraftedTech</a>
+  <h1 style="margin-top:28px">Google Search Console</h1>
+  <p class="intro">Alle Seiten, Bilder und Videos der Website und der Projektseiten an einem Ort, zum Kopieren und Abhaken. Nur für mich: nicht verlinkt, nicht in der Sitemap und für Suchmaschinen gesperrt.</p>
+  <p class="status" id="status" role="status">Die Seiten werden geladen …</p>
+
+  <section class="box">
+    <h2>So gehst du vor</h2>
+    <ol>
+      <li><b>Search Console öffnen</b> und die Eigenschaft <code>https://thecraftedtech.github.io/</code> wählen.</li>
+      <li>Unter <b>Sitemaps</b> die drei Pfade von unten einreichen. „Konnte nicht abgerufen werden“ steht bei neuen Sitemaps oft eine Weile da.</li>
+      <li>Eine Adresse kopieren, oben in die Suchleiste (<b>URL-Prüfung</b>) einfügen und <b>Indexierung beantragen</b>.</li>
+      <li>Hier abhaken. Google begrenzt die Anfragen pro Tag: Wenn das Limit kommt, am nächsten Tag weitermachen.</li>
+    </ol>
+    <div class="toolbar">
+      <a class="b main" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fthecraftedtech.github.io%2F" target="_blank" rel="noopener">Search Console öffnen ↗</a>
+    </div>
+    <h3>Sitemaps</h3>
+    <ul class="list" id="sitemaps"></ul>
+  </section>
+
+  <section class="box">
+    <h2>Seiten</h2>
+    <p>Diese Adressen beantragst du in der URL-Prüfung. Oben stehen die wichtigsten.</p>
+    <div class="toolbar">
+      <button type="button" class="b main" id="next">Nächste offene Adresse kopieren</button>
+      <button type="button" class="b" id="copyOpen">Alle offenen kopieren</button>
+      <label><input type="checkbox" id="onlyOpen"> nur offene zeigen</label>
+      <span class="status" id="progress"></span>
+    </div>
+    <div id="pages"></div>
+  </section>
+
+  <section class="box">
+    <h2>Bilder und Videos</h2>
+    <p>Diese beantragst du nicht einzeln: Google nimmt sie über die Seite mit, auf der sie stehen. Die Listen sind zum Nachsehen, ob alles erreichbar ist.</p>
+    <div id="media"></div>
+  </section>
+
+  <p class="end">Die Haken werden nur in diesem Browser gespeichert. <button type="button" class="b" id="reset">Alle Haken entfernen</button></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var HOME = 'https://thecraftedtech.github.io/';
+  // Reihenfolge = Wichtigkeit
+  var SITEMAPS = [
+    { path: 'sitemap.xml', label: 'Hauptseite' },
+    { path: 'opencue/sitemap.xml', label: 'OpenCue' },
+    { path: 'minecraft-server-utilities/sitemap.xml', label: 'Minecraft Server Utilities' }
+  ];
+  var KEY = 'tct-search-console';
+  var $ = function (id) { return document.getElementById(id); };
+  var pages = [], media = { images: new Map(), logos: new Map(), previews: new Map(), videos: new Map() };
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
+
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* blockiert: Haken gelten nur bis zum Neuladen */ } }
+  function el(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function flash(button, text) {
+    if (!button.dataset.label) button.dataset.label = button.textContent;
+    button.textContent = text;
+    button.classList.add('done');
+    clearTimeout(button.timer);
+    button.timer = setTimeout(function () { button.textContent = button.dataset.label; button.classList.remove('done'); }, 1500);
+  }
+  function copy(button, text) {
+    var ok = function () { flash(button, 'Kopiert ✓'); };
+    var ask = function () { window.prompt('Zum Kopieren markieren:', text); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, ask);
+    else ask();
+  }
+  function actions(url, copyText) {
+    var box = el('div', 'acts'), c = el('button', 'b', 'Kopieren'), o = el('a', 'b', 'Öffnen ↗');
+    c.type = 'button';
+    c.addEventListener('click', function () { copy(c, copyText || url); });
+    o.href = url; o.target = '_blank'; o.rel = 'noopener';
+    box.appendChild(c); box.appendChild(o);
+    return box;
+  }
+  function load(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      return r.text().then(function (text) { return { ok: r.ok, status: r.status, url: r.url, text: text }; });
+    }).catch(function () { return { ok: false, status: 0, url: url, text: '' }; });
+  }
+  // höchstens sechs Anfragen gleichzeitig
+  function each(list, work) {
+    var i = 0;
+    function run() { return i < list.length ? work(list[i++]).then(run) : Promise.resolve(); }
+    return Promise.all([run(), run(), run(), run(), run(), run()]);
+  }
+
+  /* ---------- Sitemaps lesen ---------- */
+  function readSitemap(map) {
+    var url = HOME + map.path, root = url.replace(/sitemap\.xml$/, '');
+    return load(url).then(function (res) {
+      var xml = new DOMParser().parseFromString(res.text, 'application/xml');
+      var entries = res.ok && !xml.querySelector('parsererror') ? Array.prototype.slice.call(xml.getElementsByTagName('url')) : [];
+      map.count = entries.length;
+      map.status = res.status;
+      return entries.map(function (entry) {
+        var page = { url: '', root: root, site: map.label, title: '', warnings: [] };
+        Array.prototype.forEach.call(entry.children, function (child) {
+          if (child.localName === 'loc') page.url = child.textContent.trim();
+        });
+        Array.prototype.forEach.call(entry.getElementsByTagName('*'), function (node) {
+          var value = node.textContent.trim();
+          if (node.nodeName === 'image:loc') add('images', value, page.url);
+          if (node.nodeName === 'video:content_loc' || node.nodeName === 'video:player_loc') add('videos', value, page.url);
+        });
+        return page;
+      }).filter(function (page) { return page.url; });
+    });
+  }
+
+  /* ---------- Bilder und Videos einer Seite sammeln ---------- */
+  function add(kind, url, page) {
+    if (url.indexOf(HOME) !== 0 && kind !== 'videos') return;          // nur eigene Dateien
+    if (kind === 'images') {
+      if (media.previews.has(url)) kind = 'previews';
+      else if (media.logos.has(url) || /(logo|icon)[^\/]*\.(png|svg|ico|webp)$/i.test(url)) kind = 'logos';
+    } else if (kind !== 'videos') media.images.delete(url);
+    if (!media[kind].has(url)) media[kind].set(url, page);
+  }
+  // Auf den OpenCue-Seiten bedeutet "@pfad": ab dem Stammordner der Projektseite.
+  function resolve(value, page) {
+    if (!value || /^(data|blob):/i.test(value)) return '';
+    try { return value.charAt(0) === '@' ? new URL(value.slice(1), page.root).href : new URL(value, page.url).href; }
+    catch (e) { return ''; }
+  }
+  function readPage(page) {
+    return load(page.url).then(function (res) {
+      if (!res.ok) { page.warnings.push(res.status ? 'Nicht erreichbar (Fehler ' + res.status + ')' : 'Nicht erreichbar'); return; }
+      var doc = new DOMParser().parseFromString(res.text, 'text/html');
+      var q = function (selector, work) { Array.prototype.forEach.call(doc.querySelectorAll(selector), work); };
+      var take = function (kind, value) { var url = resolve(value, page); if (url) add(kind, url, page.url); };
+      page.title = (doc.title || '').trim();
+      var canonical = doc.querySelector('link[rel="canonical"]'), robots = doc.querySelector('meta[name="robots"]');
+      if (robots && /noindex/i.test(robots.content)) page.warnings.push('Für Google gesperrt (noindex)');
+      if (canonical && resolve(canonical.getAttribute('href'), page) !== page.url) page.warnings.push('Hauptadresse ist eine andere: ' + canonical.getAttribute('href'));
+
+      q('meta[property="og:image"], meta[name="twitter:image"]', function (n) { take('previews', n.content); });
+      q('link[rel~="icon"], link[rel="apple-touch-icon"]', function (n) { take('logos', n.getAttribute('href')); });
+      q('img, picture source', function (n) {
+        take('images', n.getAttribute('src') || n.getAttribute('data-src'));
+        (n.getAttribute('srcset') || '').split(',').forEach(function (part) { take('images', part.trim().split(/\s+/)[0]); });
+      });
+      q('video[poster]', function (n) { take('images', n.getAttribute('poster')); });
+      q('video[src], video source, a[href$=".mp4"], a[href$=".webm"]', function (n) { take('videos', n.getAttribute('src') || n.getAttribute('data-src') || n.getAttribute('href')); });
+      q('iframe[src*="youtube"], iframe[src*="vimeo"]', function (n) { take('videos', n.getAttribute('src')); });
+    });
+  }
+
+  /* ---------- Anzeige ---------- */
+  function showSitemaps() {
+    var list = $('sitemaps');
+    SITEMAPS.forEach(function (map) {
+      var li = el('li', 'row'), text = el('div', 'text'), url = HOME + map.path;
+      text.appendChild(el('span', 'name', map.label + (map.count ? ' · ' + map.count + ' Seiten' : '')));
+      text.appendChild(el('span', 'url', map.path));
+      if (!map.count) text.appendChild(el('span', 'warn', 'Nicht lesbar' + (map.status ? ' (Status ' + map.status + ')' : '')));
+      li.appendChild(text);
+      li.appendChild(actions(url, map.path));                 // in der Search Console wird nur der Pfad eingetragen
+      list.appendChild(li);
+    });
+  }
+  function open() { return pages.filter(function (p) { return !done[p.url]; }); }
+  function progress() {
+    var rest = open().length;
+    $('progress').textContent = (pages.length - rest) + ' von ' + pages.length + ' erledigt';
+    $('next').disabled = $('copyOpen').disabled = !rest;
+  }
+  function showPages() {
+    var box = $('pages'), onlyOpen = $('onlyOpen').checked;
+    box.textContent = '';
+    SITEMAPS.forEach(function (map) {
+      var group = pages.filter(function (p) { return p.site === map.label && !(onlyOpen && done[p.url]); });
+      if (!group.length) return;
+      box.appendChild(el('h3', '', map.label));
+      var list = el('ul', 'list');
+      group.forEach(function (page) {
+        var li = el('li', done[page.url] ? 'row checked' : 'row'), check = el('input'), text = el('div', 'text');
+        check.type = 'checkbox';
+        check.checked = !!done[page.url];
+        check.setAttribute('aria-label', 'Indexierung beantragt: ' + page.url);
+        check.addEventListener('change', function () { mark(page.url, check.checked); });
+        text.appendChild(el('span', 'name', page.title || page.url));
+        text.appendChild(el('span', 'url', page.url));
+        if (done[page.url]) text.appendChild(el('span', 'when', 'beantragt am ' + done[page.url]));
+        page.warnings.forEach(function (w) { text.appendChild(el('span', 'warn', w)); });
+        li.appendChild(check); li.appendChild(text); li.appendChild(actions(page.url));
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+    });
+    if (!box.firstChild) box.appendChild(el('p', 'empty', pages.length ? 'Alles abgehakt.' : 'Keine Seiten gefunden.'));
+    progress();
+  }
+  function mark(url, on) {
+    if (on) done[url] = new Date().toLocaleDateString('de-DE'); else delete done[url];
+    store();
+    showPages();
+  }
+  function showMedia() {
+    var box = $('media');
+    [['images', 'Bilder', true], ['logos', 'Logos und Icons', true], ['previews', 'Vorschaubilder zum Teilen', true], ['videos', 'Videos', false]].forEach(function (kind) {
+      var found = Array.from(media[kind[0]]).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      var details = el('details', 'box');
+      details.appendChild(el('summary', '', kind[1] + ' (' + found.length + ')'));
+      if (!found.length) {
+        details.appendChild(el('p', 'empty', 'Auf den Seiten gibt es derzeit keine.'));
+        box.appendChild(details);
+        return;
+      }
+      var bar = el('div', 'toolbar'), all = el('button', 'b', 'Alle Adressen kopieren'), list = el('ul', 'list');
+      all.type = 'button';
+      all.addEventListener('click', function () { copy(all, found.map(function (f) { return f[0]; }).join('\n')); });
+      bar.appendChild(all);
+      found.forEach(function (entry) {
+        var url = entry[0], li = el('li', 'row'), text = el('div', 'text');
+        if (kind[2]) {
+          var img = el('img', 'thumb');
+          img.alt = ''; img.loading = 'lazy'; img.src = url;
+          img.addEventListener('error', function () { text.appendChild(el('span', 'warn', 'Bild lässt sich nicht laden')); });
+          li.appendChild(img);
+        }
+        text.appendChild(el('span', 'name', decodeURIComponent(url.split('?')[0].split('/').pop() || url)));
+        text.appendChild(el('span', 'url', url));
+        text.appendChild(el('span', 'when', 'auf ' + entry[1].replace(HOME, '/')));
+        li.appendChild(text); li.appendChild(actions(url));
+        list.appendChild(li);
+      });
+      details.appendChild(bar);
+      details.appendChild(list);
+      box.appendChild(details);
+    });
+  }
+
+  $('next').addEventListener('click', function () { var first = open()[0]; if (first) copy(this, first.url); });
+  $('copyOpen').addEventListener('click', function () { copy(this, open().map(function (p) { return p.url; }).join('\n')); });
+  $('onlyOpen').addEventListener('change', showPages);
+  $('reset').addEventListener('click', function () {
+    if (window.confirm('Wirklich alle Haken entfernen?')) { done = {}; store(); showPages(); }
+  });
+
+  Promise.all(SITEMAPS.map(readSitemap)).then(function (groups) {
+    var seen = {};
+    groups.forEach(function (group) { group.forEach(function (p) { if (!seen[p.url]) { seen[p.url] = true; pages.push(p); } }); });
+    showSitemaps();
+    var count = 0;
+    return each(pages, function (page) {
+      return readPage(page).then(function () { $('status').textContent = 'Seiten werden geprüft: ' + (++count) + ' von ' + pages.length; });
+    });
+  }).then(function () {
+    showPages();
+    showMedia();
+    var flagged = pages.filter(function (p) { return p.warnings.length; }).length;
+    $('status').textContent = pages.length
+      ? pages.length + ' veröffentlichte Seiten geprüft, ' + (flagged ? flagged + ' mit Hinweis.' : 'keine Auffälligkeiten.') + ' Neue Seiten erscheinen hier, sobald sie online sind.'
+      : 'Die Sitemaps konnten nicht geladen werden. Besteht eine Internetverbindung?';
+  });
+})();
+</script>
+</body>
+</html>

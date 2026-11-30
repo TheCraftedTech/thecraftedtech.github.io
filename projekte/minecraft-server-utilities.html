@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft Server Utilities: Online-Tools für deinen Server - TheCraftedTech</title>
+<meta name="description" content="Kostenlose Open-Source-Tools für Minecraft-Server (Java Edition): server.properties Editor, MOTD-Generator, Server-Icon und Farbcodes. Direkt im Browser.">
+<meta name="author" content="TheCraftedTech">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html">
+<meta property="og:site_name" content="TheCraftedTech">
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minecraft Server Utilities: Online-Tools für deinen Server - TheCraftedTech">
+<meta property="og:description" content="Kostenlose Open-Source-Tools für Minecraft-Server (Java Edition): server.properties Editor, MOTD-Generator, Server-Icon und Farbcodes. Direkt im Browser.">
+<meta property="og:url" content="https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html">
+<meta property="og:image" content="https://thecraftedtech.github.io/assets/img/og/og-msu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Minecraft Server Utilities: server.properties Editor, MOTD-Generator und Server-Icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minecraft Server Utilities: Online-Tools für deinen Server - TheCraftedTech">
+<meta name="twitter:description" content="Kostenlose Open-Source-Tools für Minecraft-Server (Java Edition): server.properties Editor, MOTD-Generator, Server-Icon und Farbcodes. Direkt im Browser.">
+<meta name="twitter:image" content="https://thecraftedtech.github.io/assets/img/og/og-msu.jpg">
+<meta name="twitter:image:alt" content="Minecraft Server Utilities: server.properties Editor, MOTD-Generator und Server-Icon">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/logo-192.png">
+<link rel="apple-touch-icon" href="../assets/img/logo-192.png">
+<link rel="preload" href="../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html#app","name":"Minecraft Server Utilities","url":"https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html","sameAs":"https://thecraftedtech.github.io/minecraft-server-utilities/","installUrl":"https://thecraftedtech.github.io/minecraft-server-utilities/","description":"Kostenlose Open-Source-Tools für Minecraft-Server (Java Edition): server.properties Editor, MOTD-Generator, Server-Icon und Farbcodes. Direkt im Browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","browserRequirements":"Aktueller Browser mit JavaScript","inLanguage":["de","en"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/TheCraftedTech/minecraft-server-utilities","image":"https://thecraftedtech.github.io/assets/img/og/og-msu.jpg","screenshot":"https://thecraftedtech.github.io/assets/img/msu-editor.webp","author":{"@id":"https://thecraftedtech.github.io/#person"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://thecraftedtech.github.io/"},{"@type":"ListItem","position":2,"name":"Projekte","item":"https://thecraftedtech.github.io/projekte/"},{"@type":"ListItem","position":3,"name":"Minecraft Server Utilities","item":"https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html"}]}]}</script>
+</head>
+<body class="msu" data-share-image="../assets/img/og/og-msu.jpg">
+
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="TheCraftedTech - Startseite">
+      <img src="../assets/img/logo-96.webp" alt="" width="36" height="36">
+      TheCraftedTech
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
+      <a href="../index.html">Start</a>
+      <a href="index.html" aria-current="page">Projekte</a>
+      <a href="../index.html#arbeitsweise">Arbeitsweise</a>
+      <a class="btn-nav" href="https://github.com/TheCraftedTech" target="_blank" rel="noopener">
+        <svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> GitHub
+      </a>
+    </nav>
+      <button class="icon-btn" type="button" data-share-open aria-label="Seite teilen" title="Seite teilen"><svg class="icon"><use href="#i-share"/></svg></button>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="proj-hero msu">
+      <nav class="crumbs" aria-label="Brotkrümel">
+        <a href="../index.html">Start</a><svg class="icon"><use href="#i-chev"/></svg><a href="index.html">Projekte</a><svg class="icon"><use href="#i-chev"/></svg><span>Minecraft Server Utilities</span>
+      </nav>
+      <div class="p-head">
+        <img class="p-logo pixel" src="../assets/img/msu-icon.png" alt="Logo der Minecraft Server Utilities" width="64" height="64">
+        <div class="badges"><span class="badge accent-g">Im Browser</span><span class="badge">Java Edition</span><span class="badge">MIT</span></div>
+      </div>
+      <h1>Minecraft Server Utilities</h1>
+      <p class="tagline">Kleine Werkzeuge für deinen Minecraft-Server, direkt im Browser.</p>
+      <p class="lede">server.properties bearbeiten, die MOTD gestalten, ein Server-Icon zuschneiden oder Farbcodes nachschlagen: jedes Werkzeug hat seine eigene Seite. Ohne Anmeldung, ohne Installation, und deine Dateien verlassen den Rechner nicht.</p>
+      <div class="actions">
+        <a class="btn btn-green" href="https://thecraftedtech.github.io/minecraft-server-utilities/de/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg> Tools öffnen</a>
+        <a class="btn" href="https://thecraftedtech.github.io/minecraft-server-utilities/en/" target="_blank" rel="noopener" hreflang="en"><svg class="icon"><use href="#i-globe"/></svg> English version</a>
+        <a class="btn" href="https://github.com/TheCraftedTech/minecraft-server-utilities" target="_blank" rel="noopener"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> Quellcode</a>
+        <button class="btn" type="button" data-share-open><svg class="icon"><use href="#i-share"/></svg> Teilen</button>
+      </div>
+    </section>
+
+    <figure class="window shot reveal">
+      <div class="window-bar"><i></i><i></i><i></i><span>server.properties Editor</span></div>
+      <img src="../assets/img/msu-editor.webp" alt="server.properties Editor mit Kategorienmenü und Erklärungen zu jeder Einstellung" width="880" height="560" data-zoom>
+    </figure>
+
+    <section class="sub-block reveal">
+      <h2>Die Werkzeuge</h2>
+      <ul class="tools">
+        <li><a href="https://thecraftedtech.github.io/minecraft-server-utilities/de/server-properties-editor/" target="_blank" rel="noopener"><span class="f-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><b>server.properties Editor</b><span>Datei neu erstellen oder importieren, Einstellungen mit Erklärung ändern und herunterladen.</span></div><svg class="icon go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://thecraftedtech.github.io/minecraft-server-utilities/de/motd-generator/" target="_blank" rel="noopener"><span class="f-icon"><svg class="icon"><use href="#i-zap"/></svg></span><div><b>MOTD-Generator</b><span>Bunte Servernachricht gestalten, in der Serverliste ansehen und fertig kopieren.</span></div><svg class="icon go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://thecraftedtech.github.io/minecraft-server-utilities/de/server-icon-maker/" target="_blank" rel="noopener"><span class="f-icon"><svg class="icon"><use href="#i-panels"/></svg></span><div><b>Server-Icon</b><span>Aus einem beliebigen Bild eine server-icon.png in 64 × 64 Pixeln zuschneiden.</span></div><svg class="icon go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://thecraftedtech.github.io/minecraft-server-utilities/de/color-codes/" target="_blank" rel="noopener"><span class="f-icon"><svg class="icon"><use href="#i-code"/></svg></span><div><b>Farbcodes</b><span>Alle Farb- und Formatierungscodes zum Nachschlagen und Kopieren.</span></div><svg class="icon go"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="sub-block reveal">
+      <h2>Auf einen Blick</h2>
+      <dl class="facts">
+        <div class="fact"><dt>Plattform</dt><dd>Jeder aktuelle Browser</dd></div>
+        <div class="fact"><dt>Edition</dt><dd>Minecraft Java Edition</dd></div>
+        <div class="fact"><dt>Versionen</dt><dd>1.7.10 bis 26.3</dd></div>
+        <div class="fact"><dt>Sprachen</dt><dd>Deutsch &amp; Englisch</dd></div>
+        <div class="fact"><dt>Lizenz</dt><dd><a href="https://github.com/TheCraftedTech/minecraft-server-utilities/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>, © 2026 TheCraftedTech</dd></div>
+        <div class="fact"><dt>Konto nötig?</dt><dd>Nein, einfach öffnen</dd></div>
+      </dl>
+    </section>
+
+    <section class="sub-block reveal">
+      <h2>Highlights</h2>
+      <ul class="features">
+        <li><span class="f-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Passend zur Version</b><span>Von 1.7.10 bis 26.3. Du siehst nur Einstellungen, die deine Version wirklich kennt.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-folder"/></svg></span><div><b>Import ohne Verlust</b><span>Die Version wird beim Import erkannt, unbekannte Einträge bleiben erhalten.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-play"/></svg></span><div><b>Sofort sichtbar</b><span>Die Vorschau zeigt deinen Server so, wie er in der Multiplayer-Liste erscheint.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Alles bleibt bei dir</b><span>Dateien und Bilder werden nur im Browser verarbeitet und nirgendwohin hochgeladen.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-link"/></svg></span><div><b>Werkzeuge arbeiten zusammen</b><span>Icon und MOTD wandern innerhalb eines Browser-Tabs zum nächsten Werkzeug mit.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-globe"/></svg></span><div><b>Deutsch und Englisch</b><span>Jede Seite gibt es in beiden Sprachen, ohne Konto und ohne Installation.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="sub-block reveal">
+      <h2>Einblicke</h2>
+      <div class="gallery-2">
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>MOTD-Generator</span></div>
+          <img src="../assets/img/msu-motd.webp" alt="MOTD-Generator mit bunter Vorschau der Minecraft-Serverliste" width="880" height="560" loading="lazy" data-zoom>
+        </figure>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>Server-Icon</span></div>
+          <img src="../assets/img/msu-server-icon.webp" alt="Werkzeug, das ein Bild auf 64 mal 64 Pixel für das Server-Icon zuschneidet" width="880" height="560" loading="lazy" data-zoom>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sub-block reveal">
+      <h2>So funktioniert der Editor</h2>
+      <ol class="steps green">
+        <li><div><b>Version wählen oder Datei importieren</b><span>Wähle deine Minecraft-Version oder lade deine vorhandene <code>server.properties</code>.</span></div></li>
+        <li><div><b>Einstellen</b><span>Spielregeln, Welt, Leistung und MOTD anpassen. Ungültige Werte werden sofort markiert.</span></div></li>
+        <li><div><b>Herunterladen</b><span>Die fertige Datei in den Serverordner legen und den Server neu starten.</span></div></li>
+      </ol>
+      <div class="note green" style="margin-top:16px">
+        <svg class="icon"><use href="#i-info"/></svg>
+        <div><b>Kein offizielles Minecraft-Produkt.</b> Weder von Mojang noch von Microsoft genehmigt oder mit ihnen verbunden.</div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="opencue.html"><svg class="icon"><use href="#i-left"/></svg><span><small>Vorheriges Projekt</small>OpenCue</span></a>
+      <a class="next" href="hometv.html"><span><small>Nächstes Projekt</small>Home TV</span><svg class="icon"><use href="#i-right"/></svg></a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html"><img src="../assets/img/logo-96.webp" alt="" width="36" height="36"> TheCraftedTech</a>
+      <p>Eigene Tools und Software, offen auf GitHub.</p>
+      <div class="social">
+        <a href="https://github.com/TheCraftedTech" target="_blank" rel="noopener" aria-label="GitHub-Profil"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Seite</h4>
+      <ul>
+        <li><a href="../index.html">Start</a></li>
+        <li><a href="index.html">Projekte</a></li>
+        <li><a href="../index.html#arbeitsweise">Arbeitsweise</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>GitHub</h4>
+      <ul>
+        <li><a href="https://github.com/TheCraftedTech" target="_blank" rel="noopener">Profil</a></li>
+        <li><a href="https://github.com/TheCraftedTech?tab=repositories" target="_blank" rel="noopener">Alle Repositories</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>© 2026 Samuel Zenker (TheCraftedTech) · Gehostet auf GitHub Pages</span>
+      <a href="#top">Nach oben ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

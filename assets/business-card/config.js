@@ -47,6 +47,23 @@ window.TCT_CARD_CONFIG = {
         'github:TheCraftedTech/opencue|GitHub'
       ]
     },
+    serverutilities: {
+      label: 'Server Utilities',
+      name: 'Server Utilities',
+      title: 'Für Minecraft-Server',
+      text: 'Open Source, direkt im Browser',
+      avatar: 'msu-icon.png',
+      accent: '6fcf3f',
+      accent2: '459ff3',
+      bg: 'grid',
+      footer: '0',
+      fields: [
+        'link:https://thecraftedtech.github.io/projekte/minecraft-server-utilities.html|Projektseite',
+        'link:https://thecraftedtech.github.io/minecraft-server-utilities/|Tools öffnen',
+        'link:https://thecraftedtech.github.io/minecraft-server-utilities/de/server-properties-editor/|Editor',
+        'github:TheCraftedTech/minecraft-server-utilities|GitHub'
+      ]
+    },
     hometv: {
       label: 'Home TV',
       name: 'Home TV',

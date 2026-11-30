@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# robots.txt gilt nur im Stammverzeichnis, deshalb stehen hier auch die Sitemaps der Projektseiten.
 Sitemap: https://thecraftedtech.github.io/sitemap.xml
+Sitemap: https://thecraftedtech.github.io/minecraft-server-utilities/sitemap.xml
+Sitemap: https://thecraftedtech.github.io/opencue/sitemap.xml

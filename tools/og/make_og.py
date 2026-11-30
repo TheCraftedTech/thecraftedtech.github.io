@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = Path(__file__).resolve().parent / "og.html"
 OUT_DIR = ROOT / "assets" / "img" / "og"
-VARIANTS = ["home", "projekte", "opencue", "hometv"]
+VARIANTS = ["home", "projekte", "opencue", "msu", "hometv"]
 
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

@@ -13,9 +13,11 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | Start | `index.html` | Profil, Projekt-Teaser, Arbeitsweise |
 | Projekte | `projekte/index.html` | Übersicht aller Projekte |
 | OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows |
+| Minecraft Server Utilities | `projekte/minecraft-server-utilities.html` | Details zu den Online-Tools für Minecraft-Server |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
 | 404 | `404.html` | Eigene „Nicht gefunden“-Seite |
 | Visitenkarte | `business-card.html` | Einbettbare digitale Visitenkarte (siehe unten) |
+| Search Console | `google-search-console.html` | Hilfsseite: alle Adressen zum Kopieren und Abhaken (nicht verlinkt, `noindex`) |
 
 Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 
@@ -44,6 +46,7 @@ Dazu `sitemap.xml` und `robots.txt` für Suchmaschinen.
 ├── tools/og/                Vorlage + Skript für die Vorschaubilder
 ├── tools/cards/             Skript für die Bilder der fertigen Karten
 ├── 404.html · sitemap.xml · robots.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -70,6 +73,7 @@ Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (n
 | --- | --- | --- |
 | Profil | <https://thecraftedtech.github.io/business-card.html?profil> | <https://thecraftedtech.github.io/business-card.html?profil&layout=square> |
 | OpenCue | <https://thecraftedtech.github.io/business-card.html?opencue> | <https://thecraftedtech.github.io/business-card.html?opencue&layout=square> |
+| Server Utilities | <https://thecraftedtech.github.io/business-card.html?serverutilities> | <https://thecraftedtech.github.io/business-card.html?serverutilities&layout=square> |
 | Home TV | <https://thecraftedtech.github.io/business-card.html?hometv> | <https://thecraftedtech.github.io/business-card.html?hometv&layout=square> |
 
 Einbetten (das Seitenverhältnis bleibt auf jeder Breite erhalten):
@@ -183,17 +187,34 @@ Für eine neue Seite in `og.html` einen Block (`.only-NAME`, `.v-NAME`) ergänze
 
 ## Suchmaschinen
 
-- `sitemap.xml` in der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen (`sitemap.xml`).
+- In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen: `sitemap.xml`, `minecraft-server-utilities/sitemap.xml` und `opencue/sitemap.xml`.
+- `robots.txt` gilt nur im Stammverzeichnis, deshalb stehen dort alle drei Sitemaps. Die Sitemaps der Projektseiten pflegt das jeweilige Repository; neue Projektseiten dort mit einer weiteren `Sitemap:`-Zeile ergänzen.
 - Die Inhaberschaft ist über das `google-site-verification`-Meta-Tag in `index.html` bestätigt — **das Tag nicht entfernen**.
 - Beim Ändern von Seiten bitte `<lastmod>` in der Sitemap aktualisieren.
+- Hilfsseite zum Beantragen der Indexierung: <https://thecraftedtech.github.io/google-search-console.html>. Sie liest die veröffentlichten Sitemaps und Seiten beim Öffnen und listet Seiten, Bilder und Videos auf.
 
 ## Schriften
 
 Plus Jakarta Sans und IBM Plex Mono stehen unter der [SIL Open Font License 1.1](https://openfontlicense.org/) und werden lokal aus `assets/fonts/` geladen.
 
+## Lizenz
+
+Der **Code** dieser Website (HTML, CSS, JavaScript und Skripte, einschließlich des Visitenkarten-Werkzeugs) steht unter der [MIT-Lizenz](LICENSE): Du darfst ihn nutzen, ändern und weitergeben, auch kommerziell, solange der Copyright-Hinweis erhalten bleibt.
+
+**Nicht** unter die MIT-Lizenz fallen, auch wenn sie in diesem Repository liegen:
+
+- der Name „TheCraftedTech“, der bürgerliche Name und die Logos
+- Bilder: Screenshots, Icons der Projekte, Vorschaubilder und Kartenbilder (`assets/img/`, `TheCraftedTech-Logo-*`)
+- die Texte der Seiten und der fertigen Visitenkarten
+
+Für sie gilt: **alle Rechte vorbehalten**. Wer den Code für eine eigene Seite verwendet, ersetzt sie durch eigene Inhalte.
+
+Fremde Bestandteile behalten ihre eigenen Bedingungen: die Schriften in `assets/fonts/` die SIL Open Font License; Marken und Symbole wie die von Discord und GitHub gehören den jeweiligen Unternehmen.
+
 ## Projekte
 
 - **OpenCue** — Open-Source-Lichtstellpult für DMX: <https://github.com/TheCraftedTech/opencue>
+- **Minecraft Server Utilities** (MIT) — Online-Tools für Minecraft-Server: <https://github.com/TheCraftedTech/minecraft-server-utilities>
 - **Home TV** — Live-TV für den Fire TV: <https://github.com/TheCraftedTech/HomeTV>
 
 Alle Repositories: <https://github.com/TheCraftedTech?tab=repositories>

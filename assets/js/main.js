@@ -313,7 +313,7 @@
   var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (canHover && !reduceMotion) {
     // spotlight that follows the cursor
-    $$('.p-card, .value, .fact, .features li').forEach(function (el) {
+    $$('.p-card, .value, .fact, .features li, .tools a').forEach(function (el) {
       el.classList.add('spot');
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
