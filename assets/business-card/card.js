@@ -573,6 +573,7 @@
 
   /* ===== Öffentliche Karten ================================================ */
   function isPublic(name) { return Object.prototype.hasOwnProperty.call(CFG.publicCards, name); }
+  function isBar(name) { return isPublic(name) && CFG.publicCards[name].layout === 'badge'; }
   function publicShape(layout) { return layout === 'square' ? 'square' : 'compact'; }
   // Kurze Adresse: business-card.html?NAME
   function publicUrl(name, layout) { return CFG.publicUrl + '?' + encodeURIComponent(name) + (layout === 'square' ? '&layout=square' : ''); }
@@ -590,7 +591,7 @@
       if (k === 'fields') { preset.fields.forEach(function (f) { p.append('f', f); }); if (!preset.fields.length) p.append('f', ''); }
       else if (k !== 'label') p.set(k, preset[k]);
     });
-    p.set('layout', publicShape(layout));
+    p.set('layout', isBar(name) ? 'badge' : publicShape(layout));       // Leisten haben nur ein Format
     return p;
   }
 
@@ -606,7 +607,8 @@
       var p = publicParams(name, q.get('layout') || (narrow ? 'square' : ''));
       if (!p) size = renderNotFound();
       else {
-        ['width', 'scale'].forEach(function (k) { if (q.has(k)) p.set(k, q.get(k)); });
+        // Leisten dürfen sich zusätzlich an helle oder dunkle Seiten anpassen.
+        (isBar(name) ? ['width', 'scale', 'theme'] : ['width', 'scale']).forEach(function (k) { if (q.has(k)) p.set(k, q.get(k)); });
         var pm = model(p, name);
         if (q.has('image')) return renderImage(pm, q.get('image'));
         size = renderCard(pm);
@@ -619,7 +621,7 @@
 
   window.TCTCard = {
     boot: boot, model: model, query: query, rawFields: rawFields, resolveField: resolveField, publicParams: publicParams, publicUrl: publicUrl,
-    parseSize: parseSize, vcard: vcard, qrContent: qrContent, qrSvg: qrSvg, qrMatrix: qrMatrix, isShort: isShort, iconSvg: iconSvg, el: el, copyText: copyText,
+    isBar: isBar, parseSize: parseSize, vcard: vcard, qrContent: qrContent, qrSvg: qrSvg, qrMatrix: qrMatrix, isShort: isShort, iconSvg: iconSvg, el: el, copyText: copyText,
     download: download, copyImage: copyImage, fileName: fileName, rgba: rgba, mix: mix,
     TYPES: TYPES, ICONS: ICONS, DEFAULTS: DEFAULTS, LAYOUT_WIDTH: LAYOUT_WIDTH, FIXED: FIXED, MAX_FIELDS: MAX_FIELDS, embedded: embedded
   };

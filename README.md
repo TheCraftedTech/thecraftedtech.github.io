@@ -58,13 +58,13 @@ Ein eigenes Werkzeug mit meinem Profil als Ausgangspunkt: öffentlich erreichbar
 - Felder frei hinzufügen, sortieren (ziehen oder Pfeile) und beschriften
 - QR-Codes: Link zur Karte, Kontaktdaten oder eigener Link
 - Bild kopieren oder als PNG herunterladen: wie die Karte, 85 × 55 mm (auch mit Beschnitt, 600 dpi), quadratischer Sticker, nur QR-Code (auch SVG)
-- Fertige Karten zum Teilen und Einbinden, kompakt im Querformat oder quadratisch
+- Fertige Karten zum Teilen und Einbinden, kompakt im Querformat oder quadratisch, dazu eine Leiste für den Footer
 
 Alles läuft im Browser; für QR-Codes und Bilder wird kein externer Dienst genutzt.
 
 ### Fertige Karten
 
-Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (nur `layout`, `width`, `scale`, `image`). Alle Karten eines Formats sind gleich groß: Querformat 560 × 280, Quadrat 360 × 360.
+Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (nur `layout`, `width`, `scale`, `image`; bei der Leiste auch `theme`). Alle Karten eines Formats sind gleich groß: Querformat 560 × 280, Quadrat 360 × 360.
 
 | Karte | Querformat | Quadrat |
 | --- | --- | --- |
@@ -77,6 +77,13 @@ Einbetten (das Seitenverhältnis bleibt auf jeder Breite erhalten):
 ```html
 <iframe src="https://thecraftedtech.github.io/business-card.html?opencue" title="Visitenkarte OpenCue" loading="lazy"
         style="border:0;width:100%;max-width:564px;height:auto;aspect-ratio:564/284"></iframe>
+```
+
+Die **Footer-Leiste** („Powered by TheCraftedTech“) ist 340 px breit und passt sich mit `&theme=light` an helle Seiten an:
+
+```html
+<iframe src="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy"
+        style="border:0;width:100%;max-width:344px;height:72px"></iframe>
 ```
 
 Die Bilder funktionieren auch dort, wo iframes nicht erlaubt sind, etwa in einer GitHub-README:

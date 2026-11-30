@@ -384,60 +384,87 @@
 
     /* ===== Öffentliche Karten ============================================== */
     var gallery = $('gallery');
+    var barTheme = 'dark';
     function buildGallery(shape) {
       gallery.textContent = '';
       gallery.dataset.shape = shape;
-      var size = C.FIXED[shape], suffix = shape === 'square' ? '&layout=square' : '';
-      Object.keys(CFG.publicCards).forEach(function (name) {
-        var preset = CFG.publicCards[name], item = el('article', 'pub');
-        var url = C.publicUrl(name, shape), local = location.pathname + '?' + encodeURIComponent(name) + suffix;
-        var imageUrl = CFG.publicUrl.replace(/[^\/]*$/, '') + 'assets/img/cards/' + name + (shape === 'square' ? '-square' : '') + '.png';
+      Object.keys(CFG.publicCards).forEach(function (name) { gallery.appendChild(publicItem(name, shape, barTheme)); });
+    }
+    // Leisten gibt es nur in einem Format, dafür dunkel und hell.
+    function publicItem(name, shape, theme) {
+      var preset = CFG.publicCards[name], bar = C.isBar(name), item = el('article', bar ? 'pub bar' : 'pub');
+      var light = bar && theme === 'light', suffix = bar ? (light ? '&theme=light' : '') : shape === 'square' ? '&layout=square' : '';
+      var size = bar ? { w: +preset.width, h: 68 } : C.FIXED[shape];
+      var url = C.publicUrl(name, bar ? 'badge' : shape) + (light ? suffix : ''), local = location.pathname + '?' + encodeURIComponent(name) + suffix;
+      var file = 'assets/img/cards/' + name + (light ? '-light' : !bar && shape === 'square' ? '-square' : '') + '.png';
+      var imageUrl = CFG.publicUrl.replace(/[^\/]*$/, '') + file;
+      var box = 'width:100%;max-width:' + (size.w + 4) + 'px;' + (bar ? 'height:' + (size.h + 4) + 'px' : 'height:auto;aspect-ratio:' + (size.w + 4) + '/' + (size.h + 4));
 
-        var title = el('div', 'pub-title'), open = el('a', '', 'Öffnen ↗');
-        open.href = local; open.target = '_blank'; open.rel = 'noopener';
-        title.appendChild(el('h3', '', preset.label));
-        title.appendChild(open);
+      var what = bar ? preset.title + ' ' + preset.name : 'Visitenkarte ' + preset.label;
 
-        var view = el('iframe');
-        view.title = 'Öffentliche Karte ' + preset.label;
-        view.src = local;
-
-        var address = el('div', 'pub-url');
-        address.appendChild(el('code', '', url.replace('https://', '')));
-        address.firstChild.title = url;
-        address.appendChild(action('Link kopieren', function () { return url; }));
-
-        var buttons = el('div', 'pub-buttons');
-        buttons.appendChild(action('iframe-Code', function () {
-          return iframeCode(url, 'Visitenkarte ' + preset.label, 'width:100%;max-width:' + (size.w + 4) + 'px;height:auto;aspect-ratio:' + (size.w + 4) + '/' + (size.h + 4));
-        }));
-        var picture = el('button', 'btn', 'Bild kopieren');
-        picture.type = 'button';
-        picture.title = 'Das Bild selbst in die Zwischenablage kopieren';
-        picture.addEventListener('click', function () {
-          var file = 'assets/img/cards/' + name + (shape === 'square' ? '-square' : '') + '.png';
-          C.copyImage(fetch(file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }))
-            .then(function () { flash(picture, 'Kopiert ✓'); }, function () { flash(picture, 'Nicht möglich'); });
+      var title = el('div', 'pub-title'), open = el('a', '', 'Öffnen ↗');
+      open.href = local; open.target = '_blank'; open.rel = 'noopener';
+      title.appendChild(el('h3', '', preset.label));
+      if (bar) {
+        var themes = el('div', 'seg small');
+        themes.setAttribute('role', 'group');
+        themes.setAttribute('aria-label', 'Farbschema der Leiste');
+        [['dark', 'Dunkel'], ['light', 'Hell']].forEach(function (choice) {
+          var b = el('button', '', choice[1]);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String((choice[0] === 'light') === light));
+          b.addEventListener('click', function () {
+            barTheme = choice[0];
+            var next = publicItem(name, shape, barTheme);
+            item.replaceWith(next);
+            next.querySelector('[aria-pressed=true]').focus();
+          });
+          themes.appendChild(b);
         });
-        buttons.appendChild(picture);
-        buttons.appendChild(action('Bild-Code', function () {
-          return CREDIT + '<a href="' + esc(url) + '"><img src="' + imageUrl + '" alt="Visitenkarte ' + esc(preset.label) + '" width="' + size.w + '"></a>';
-        }));
-        buttons.children[0].title = 'Code zum Einbetten der Karte kopieren';
-        buttons.children[2].title = 'HTML-Code für die Karte als Bild kopieren';
-        var use = el('button', 'btn ghost', 'Als Vorlage');
-        use.type = 'button';
-        use.title = 'In den Konfigurator laden';
-        use.addEventListener('click', function () {
-          load(C.publicParams(name, shape));
-          update();
-          $('form').scrollIntoView({ behavior: 'smooth' });
-        });
-        buttons.appendChild(use);
+        title.appendChild(themes);
+      }
+      title.appendChild(open);
 
-        [title, view, address, buttons].forEach(function (node) { item.appendChild(node); });
-        gallery.appendChild(item);
+      var view = el('iframe');
+      view.title = 'Öffentliche Karte ' + preset.label;
+      view.src = local;
+
+      var address = el('div', 'pub-url');
+      address.appendChild(el('code', '', url.replace('https://', '')));
+      address.firstChild.title = url;
+      address.appendChild(action('Link kopieren', function () { return url; }));
+
+      var buttons = el('div', 'pub-buttons');
+      buttons.appendChild(action('iframe-Code', function () {
+        return iframeCode(url, what, box);
+      }));
+      var picture = el('button', 'btn', 'Bild kopieren');
+      picture.type = 'button';
+      picture.title = 'Das Bild selbst in die Zwischenablage kopieren';
+      picture.addEventListener('click', function () {
+        C.copyImage(fetch(file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }))
+          .then(function () { flash(picture, 'Kopiert ✓'); }, function () { flash(picture, 'Nicht möglich'); });
       });
+      buttons.appendChild(picture);
+      buttons.appendChild(action('Bild-Code', function () {
+        return CREDIT + '<a href="' + esc(url) + '"><img src="' + imageUrl + '" alt="' + esc(what) + '" width="' + size.w + '"></a>';
+      }));
+      buttons.children[0].title = 'Code zum Einbetten der Karte kopieren';
+      buttons.children[2].title = 'HTML-Code für die Karte als Bild kopieren';
+      var use = el('button', 'btn ghost', 'Als Vorlage');
+      use.type = 'button';
+      use.title = 'In den Konfigurator laden';
+      use.addEventListener('click', function () {
+        var preset = C.publicParams(name, shape);
+        if (light) preset.set('theme', 'light');
+        load(preset);
+        update();
+        $('form').scrollIntoView({ behavior: 'smooth' });
+      });
+      buttons.appendChild(use);
+
+      [title, view, address, buttons].forEach(function (node) { item.appendChild(node); });
+      return item;
     }
     function action(label, value) {
       var button = el('button', 'btn', label);

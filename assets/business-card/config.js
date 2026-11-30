@@ -18,6 +18,8 @@ window.TCT_CARD_CONFIG = {
      Eintrag löschen = Karte gibt es nicht mehr.
      Die Schlüssel entsprechen den URL-Parametern; "fields" sind die Felder der Karte.
      Alle Karten eines Formats sind gleich groß; zu viel Inhalt wird verkleinert.
+     Karten mit layout: 'badge' sind schmale Leisten, z. B. für den Footer. Sie haben
+     nur dieses eine Format und lassen sich per &theme=light an helle Seiten anpassen.
      Nach Änderungen die Bilder neu erzeugen: python tools/cards/make_cards.py */
   publicCards: {
     profil: {
@@ -55,6 +57,19 @@ window.TCT_CARD_CONFIG = {
       fields: [
         'link:https://thecraftedtech.github.io/projekte/hometv.html|Projektseite',
         'github:TheCraftedTech/HomeTV|GitHub'
+      ]
+    },
+    powered: {
+      label: 'Footer-Leiste',
+      layout: 'badge',
+      name: 'TheCraftedTech',
+      title: 'Powered by',
+      width: '340',
+      radius: '12',
+      logolink: '1',
+      fields: [
+        'website:https://thecraftedtech.github.io/|Website',
+        'github:TheCraftedTech|GitHub'
       ]
     }
   }

@@ -196,13 +196,13 @@
         }
       };
     }
-    function avatar(size) {
+    function avatar(size, look) {     // look: eigener Eckenradius, ohne Schatten (Leiste)
       return function (x, y) {
-        var rad = m.shape === 'circle' ? size / 2 : m.shape === 'square' ? 0 : Math.min(m.radius, 30) * size / 104;
+        var rad = m.shape === 'circle' ? size / 2 : m.shape === 'square' ? 0 : look ? look.radius : Math.min(m.radius, 30) * size / 104;
         var img = assets.avatar, side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
         ctx.save();
         rounded(ctx, x, y, size, size, rad);
-        ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 18;
+        ctx.shadowColor = look ? 'transparent' : 'rgba(0,0,0,.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 18;
         ctx.fillStyle = p.bg; ctx.fill();
         ctx.shadowColor = 'transparent';
         ctx.clip();
@@ -363,6 +363,49 @@
     };
   }
 
+  // Schmale Leiste: Bild, Titel und Name, rechts die Links als Symbole
+  function badgeLayout(ctx, m, assets) {
+    var s = m.scale, p = m.palette, W = m.width && m.width.unit === 'px' ? m.width.n : C.LAYOUT_WIDTH.badge;
+    var b = builders(ctx, m, assets, s);
+    var links = m.fields.filter(function (f) { return !f.block && f.href; }).slice(0, 5);
+    var pic = assets.avatar ? (m.logosize || 46) * s : 0, box = 36 * s, gap = 6 * s, space = 12 * s, padX = 13, padY = 11;
+    var linksW = links.length ? links.length * box + (links.length - 1) * gap : 0;
+    var textW = Math.max(20, W - padX * 2 - (pic ? pic + space : 0) - (linksW ? linksW + space : 0));
+    var roleH = m.title ? 15.75 * s : 0, nameH = m.name ? 19.2 * s : 0;
+    var H = Math.ceil(Math.max(pic, box, roleH + nameH) + padY * 2);
+
+    function line(text, x, y, o) {              // eine Zeile, zu Langes wird gekürzt
+      ctx.font = font(m, o.weight, o.size * s);
+      spacing(ctx, (o.spacing || 0) * s);
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      var shown = ellipsis(ctx, o.upper ? text.toUpperCase() : text, textW);
+      var color = o.color;
+      if (o.gradient) {
+        color = ctx.createLinearGradient(x, y, x + ctx.measureText(shown).width, y);
+        color.addColorStop(0.05, m.accent); color.addColorStop(0.5, C.mix(m.accent, '#ff4f6d', 0.45)); color.addColorStop(1, m.accent2);
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(shown, x, y);
+      spacing(ctx, 0);
+    }
+    return {
+      w: W, h: H,
+      draw: function () {
+        var x = padX;
+        if (pic) { b.avatar(pic, { radius: Math.min(m.radius, 13) * s })(x, (H - pic) / 2); x += pic + space; }
+        var y = (H - roleH - nameH) / 2;
+        if (m.title) line(m.title, x, y + roleH / 2, { size: 10.5, weight: 700, spacing: 1.26, upper: true, color: p.accentText });
+        if (m.name) line(m.name, x, y + roleH + nameH / 2, { size: 16, weight: 800, color: p.fg, gradient: m.namestyle === 'gradient' });
+        links.forEach(function (f, i) {
+          var bx = W - padX - linksW + i * (box + gap), by = (H - box) / 2;
+          rounded(ctx, bx, by, box, box, Math.min(m.radius, 12) * s); ctx.fillStyle = p.field; ctx.fill();
+          ctx.strokeStyle = p.line; ctx.lineWidth = s; ctx.stroke();
+          icon(ctx, f.icon, bx + (box - 17 * s) / 2, by + (box - 17 * s) / 2, 17 * s, p.accentText);
+        });
+      }
+    };
+  }
+
   // Feste Formate: Größe steht fest, der Inhalt wird eingepasst
   function fixedLayout(ctx, m, assets, qrChoice) {
     var W = m.fixed.w, H = m.fixed.h, side = m.layout === 'compact', padX = side ? 24 : 22, padY = side ? 20 : 22;
@@ -510,7 +553,7 @@
         var assets = { avatar: img, logo: res[2] }, f = FORMATS[format] || FORMATS.card;
         var measure = canvasOf(10, 10, 1);
         if (format === 'card' || !FORMATS[format]) {
-          var scale = o.scale || f.scale, build = m.fixed ? fixedLayout : cardLayout, size = build(measure, m, assets, choice);
+          var scale = o.scale || f.scale, build = m.fixed ? fixedLayout : m.layout === 'badge' ? badgeLayout : cardLayout, size = build(measure, m, assets, choice);
           var ctx = canvasOf(size.w, size.h, scale), layout = build(ctx, m, assets, choice);
           if (failed) ctx.canvas.dataset.avatarFailed = '1';
           rounded(ctx, 0, 0, layout.w, layout.h, m.radius);

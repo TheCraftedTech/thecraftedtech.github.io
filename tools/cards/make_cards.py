@@ -1,5 +1,6 @@
 """Erzeugt die Bilder der fertigen Visitenkarten nach assets/img/cards/:
-NAME.png (Querformat) und NAME-square.png (Quadrat).
+NAME.png (Querformat) und NAME-square.png (Quadrat),
+für Leisten (layout: 'badge') NAME.png (dunkel) und NAME-light.png (hell).
 
 Benötigt: Python 3 und Microsoft Edge oder Google Chrome.
 Aufruf (im Repo-Ordner):   python tools/cards/make_cards.py
@@ -59,6 +60,15 @@ def card_names():
     return re.findall(r"^    ([A-Za-z0-9_-]+): \{\s*$", block, re.MULTILINE)
 
 
+def variants(name):
+    """Dateiendung und URL-Zusatz je Bild einer Karte."""
+    text = CONFIG.read_text(encoding="utf-8")
+    entry = re.search(rf"^    {re.escape(name)}: \{{\s*$(.*?)^    \}}", text, re.MULTILINE | re.DOTALL)
+    if entry and re.search(r"layout:\s*'badge'", entry.group(1)):
+        return (("", ""), ("-light", "&theme=light"))
+    return (("", ""), ("-square", "&layout=square"))
+
+
 def main():
     names = sys.argv[1:] or card_names()
     if not names:
@@ -72,8 +82,8 @@ def main():
     failed = False
     try:
         for name in names:
-            for suffix, layout in (("", ""), ("-square", "&layout=square")):
-                url = f"http://127.0.0.1:{server.server_address[1]}/business-card.html?card={name}{layout}&image=card"
+            for suffix, extra in variants(name):
+                url = f"http://127.0.0.1:{server.server_address[1]}/business-card.html?card={name}{extra}&image=card"
                 dom = subprocess.run(
                     [browser, "--headless", "--disable-gpu", "--virtual-time-budget=10000", "--dump-dom", url],
                     capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
