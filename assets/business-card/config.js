@@ -64,6 +64,24 @@ window.TCT_CARD_CONFIG = {
         'github:TheCraftedTech/minecraft-server-utilities|GitHub'
       ]
     },
+    pyfad: {
+      label: 'Pyfad',
+      name: 'Pyfad',
+      title: 'Python lernen',
+      text: 'Lektionen, Aufgaben und Konsole',
+      avatar: 'pyfad-icon.png',
+      bgcolor: '10232a',
+      accent: 'f2c200',
+      accent2: '1fa79e',
+      bg: 'glow',
+      footer: '0',
+      fields: [
+        'link:https://thecraftedtech.github.io/projekte/pyfad.html|Projektseite',
+        'link:https://thecraftedtech.github.io/pyfad/|Pyfad öffnen',
+        'link:https://thecraftedtech.github.io/pyfad/konsole/|Konsole',
+        'github:TheCraftedTech/pyfad|GitHub'
+      ]
+    },
     hometv: {
       label: 'Home TV',
       name: 'Home TV',

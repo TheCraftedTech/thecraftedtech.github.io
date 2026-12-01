@@ -14,6 +14,7 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | Projekte | `projekte/index.html` | Übersicht aller Projekte |
 | OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows |
 | Minecraft Server Utilities | `projekte/minecraft-server-utilities.html` | Details zu den Online-Tools für Minecraft-Server |
+| Pyfad | `projekte/pyfad.html` | Details zur Python-Lernseite (die Lektionsliste dort bei neuen Lektionen ergänzen) |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
 | 404 | `404.html` | Eigene „Nicht gefunden“-Seite |
 | Visitenkarte | `business-card.html` | Einbettbare digitale Visitenkarte (siehe unten) |
@@ -74,6 +75,7 @@ Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (n
 | Profil | <https://thecraftedtech.github.io/business-card.html?profil> | <https://thecraftedtech.github.io/business-card.html?profil&layout=square> |
 | OpenCue | <https://thecraftedtech.github.io/business-card.html?opencue> | <https://thecraftedtech.github.io/business-card.html?opencue&layout=square> |
 | Server Utilities | <https://thecraftedtech.github.io/business-card.html?serverutilities> | <https://thecraftedtech.github.io/business-card.html?serverutilities&layout=square> |
+| Pyfad | <https://thecraftedtech.github.io/business-card.html?pyfad> | <https://thecraftedtech.github.io/business-card.html?pyfad&layout=square> |
 | Home TV | <https://thecraftedtech.github.io/business-card.html?hometv> | <https://thecraftedtech.github.io/business-card.html?hometv&layout=square> |
 
 Einbetten (das Seitenverhältnis bleibt auf jeder Breite erhalten):
@@ -167,7 +169,7 @@ python -m http.server 8000
 ## Ein neues Projekt hinzufügen
 
 1. `projekte/opencue.html` kopieren, z. B. nach `projekte/neues-projekt.html`, und Texte, Bilder, Titel, Beschreibung sowie die `canonical`-URL anpassen. Das JSON-LD im `<head>` (Name, Lizenz, Download-Link) ebenfalls.
-2. In `projekte/index.html` eine Karte (`<a class="p-card …">`) ergänzen, bei Bedarf auch auf der Startseite.
+2. In `projekte/index.html` eine Karte (`<a class="p-card …">`) ergänzen, bei Bedarf auch auf der Startseite (dort ist OpenCue groß, die übrigen stehen in einer Reihe).
 3. Neues Vorschaubild erzeugen (siehe unten) und in `og:image` / `twitter:image` / `data-share-image` eintragen.
 4. URL in `sitemap.xml` aufnehmen.
 
@@ -187,7 +189,7 @@ Für eine neue Seite in `og.html` einen Block (`.only-NAME`, `.v-NAME`) ergänze
 
 ## Suchmaschinen
 
-- In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen: `sitemap.xml`, `minecraft-server-utilities/sitemap.xml` und `opencue/sitemap.xml`.
+- In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen: `sitemap.xml`, `minecraft-server-utilities/sitemap.xml`, `pyfad/sitemap.xml` und `opencue/sitemap.xml`.
 - `robots.txt` gilt nur im Stammverzeichnis, deshalb stehen dort alle drei Sitemaps. Die Sitemaps der Projektseiten pflegt das jeweilige Repository; neue Projektseiten dort mit einer weiteren `Sitemap:`-Zeile ergänzen.
 - Die Inhaberschaft ist über das `google-site-verification`-Meta-Tag in `index.html` bestätigt — **das Tag nicht entfernen**.
 - Beim Ändern von Seiten bitte `<lastmod>` in der Sitemap aktualisieren.
@@ -215,6 +217,7 @@ Fremde Bestandteile behalten ihre eigenen Bedingungen: die Schriften in `assets/
 
 - **OpenCue** — Open-Source-Lichtstellpult für DMX: <https://github.com/TheCraftedTech/opencue>
 - **Minecraft Server Utilities** (MIT) — Online-Tools für Minecraft-Server: <https://github.com/TheCraftedTech/minecraft-server-utilities>
+- **Pyfad** (MIT) — Python auf Deutsch lernen und nachschlagen: <https://github.com/TheCraftedTech/pyfad>
 - **Home TV** — Live-TV für den Fire TV: <https://github.com/TheCraftedTech/HomeTV>
 
 Alle Repositories: <https://github.com/TheCraftedTech?tab=repositories>
