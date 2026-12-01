@@ -10,14 +10,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Google Search Console - TheCraftedTech</title>
+<meta name="theme-color" content="#07080b">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo-192.png">
+<link rel="apple-touch-icon" href="assets/img/logo-192.png">
+<link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  main { padding-block: 40px 0; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
   h2 { font-size: 22px; margin: 0 0 6px; }
   h3 { font-size: 16px; margin: 22px 0 10px; color: var(--fg-dim); }
-  .intro { color: var(--fg-dim); max-width: 70ch; margin: 0; }
+  .page-hero .status { margin: 18px 0 0; }
   .box { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
   .box > p { margin: 0 0 14px; color: var(--fg-dim); font-size: 14.5px; }
   .box ol { margin: 0; padding-left: 20px; color: var(--fg-dim); font-size: 15px; display: grid; gap: 6px; }
@@ -45,18 +47,47 @@
   details summary { cursor: pointer; font-weight: 700; font-size: 18px; }
   details[open] summary { margin-bottom: 14px; }
   .empty { color: var(--fg-dim); font-size: 14.5px; }
-  .end { margin: 48px 0; color: var(--fg-faint); font-size: 13px; }
+  .end { margin: 40px 0 0; color: var(--fg-faint); font-size: 13px; }
   @media (max-width: 560px) { .row .text { flex-basis: calc(100% - 100px); } .box { padding: 16px; } }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
 
-<main class="wrap">
-  <a class="brand" href="index.html"><img src="assets/img/logo-96.webp" alt="" width="36" height="36"> TheCraftedTech</a>
-  <h1 style="margin-top:28px">Google Search Console</h1>
-  <p class="intro">Alle Seiten, Bilder und Videos der Website und der Projektseiten an einem Ort, zum Kopieren und Abhaken. Nur für mich: nicht verlinkt, nicht in der Sitemap und für Suchmaschinen gesperrt.</p>
-  <p class="status" id="status" role="status">Die Seiten werden geladen …</p>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="TheCraftedTech - Startseite">
+      <img src="assets/img/logo-96.webp" alt="" width="36" height="36">
+      TheCraftedTech
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="projekte/index.html">Projekte</a>
+        <a href="index.html#arbeitsweise">Arbeitsweise</a>
+        <a class="btn-nav" href="https://github.com/TheCraftedTech" target="_blank" rel="noopener">
+          <svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> GitHub
+        </a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <section class="page-hero">
+    <nav class="crumbs" aria-label="Brotkrümel">
+      <a href="index.html">Start</a><svg class="icon"><use href="#i-chev"/></svg><span>Google Search Console</span>
+    </nav>
+    <h1>Google Search Console</h1>
+    <p class="lede">Alle Seiten, Bilder und Videos der Website und der Projektseiten an einem Ort, zum Kopieren und Abhaken. Nur für mich: nicht verlinkt, nicht in der Sitemap und für Suchmaschinen gesperrt.</p>
+    <p class="status" id="status" role="status">Die Seiten werden geladen …</p>
+  </section>
 
   <section class="box">
     <h2>So gehst du vor</h2>
@@ -92,8 +123,43 @@
   </section>
 
   <p class="end">Die Haken werden nur in diesem Browser gespeichert. <button type="button" class="b" id="reset">Alle Haken entfernen</button></p>
+</div>
 </main>
 
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/img/logo-96.webp" alt="" width="36" height="36"> TheCraftedTech</a>
+      <p>Eigene Tools und Software, offen auf GitHub.</p>
+      <div class="social">
+        <a href="https://github.com/TheCraftedTech" target="_blank" rel="noopener" aria-label="GitHub-Profil"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Seite</h4>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="projekte/index.html">Projekte</a></li>
+        <li><a href="index.html#arbeitsweise">Arbeitsweise</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>GitHub</h4>
+      <ul>
+        <li><a href="https://github.com/TheCraftedTech" target="_blank" rel="noopener">Profil</a></li>
+        <li><a href="https://github.com/TheCraftedTech?tab=repositories" target="_blank" rel="noopener">Alle Repositories</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>© 2026 Samuel Zenker (TheCraftedTech) · Gehostet auf GitHub Pages</span>
+      <a href="#top">Nach oben ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
 <script>
 (function () {
   'use strict';
