@@ -15,7 +15,7 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows und Linux (Beta) |
 | Latina | `projekte/latina.html` | Details zur Latein-Lernseite |
 | Minecraft Server Utilities | `projekte/minecraft-server-utilities.html` | Details zu den Online-Tools für Minecraft-Server |
-| Pyfad | `projekte/pyfad.html` | Details zur Python-Lernseite (die Lektionsliste dort bei neuen Lektionen ergänzen) |
+| Pyfad | `projekte/pyfad.html` | Details zur Python-Lernseite |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
 | 404 | `404.html` | Eigene „Nicht gefunden“-Seite |
 | Visitenkarte | `business-card.html` | Einbettbare digitale Visitenkarte (siehe unten) |
@@ -170,8 +170,10 @@ python -m http.server 8000
 
 ## Ein neues Projekt hinzufügen
 
+Die Unterseiten stellen ein Projekt nur kurz vor (Bilder, wenige Highlights, Link zur Website). Anleitungen und Downloads gehören auf die Website des Projekts.
+
 1. `projekte/opencue.html` kopieren, z. B. nach `projekte/neues-projekt.html`, und Texte, Bilder, Titel, Beschreibung sowie die `canonical`-URL anpassen. Das JSON-LD im `<head>` (Name, Lizenz, Download-Link) ebenfalls.
-2. In `projekte/index.html` eine Karte (`<a class="p-card …">`) ergänzen, bei Bedarf auch auf der Startseite (dort ist OpenCue groß, die übrigen stehen in einer Reihe).
+2. In `projekte/index.html` eine Karte (`<article class="p-card …">` mit Website-Link `p-site` und `p-details`) ergänzen, bei Bedarf auch auf der Startseite (dort stehen nur ausgewählte: OpenCue groß, darunter drei nebeneinander).
 3. Neues Vorschaubild erzeugen (siehe unten) und in `og:image` / `twitter:image` / `data-share-image` eintragen.
 4. URL in `sitemap.xml` aufnehmen.
 

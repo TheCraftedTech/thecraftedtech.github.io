@@ -75,9 +75,7 @@
       <p class="tagline">Live-Fernsehen auf dem Amazon Fire TV — direkt von der FRITZ!Box.</p>
       <p class="lede">Eine native Android-/Fire-TV-App, die per SAT&gt;IP die Sender einer FRITZ!Box Cable abspielt. Kein Streaming-Server dazwischen, kein Transcoding — Bild und Ton kommen unverändert von der Box.</p>
       <div class="actions">
-        <a class="btn btn-blue" href="https://github.com/TheCraftedTech/HomeTV#download-und-installation" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> APK laden</a>
-        <a class="btn" href="https://github.com/TheCraftedTech/HomeTV" target="_blank" rel="noopener"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> Quellcode &amp; Doku</a>
-        <a class="btn" href="https://github.com/TheCraftedTech/HomeTV/releases" target="_blank" rel="noopener"><svg class="icon"><use href="#i-list"/></svg> Releases</a>
+        <a class="btn btn-blue" href="https://github.com/TheCraftedTech/HomeTV" target="_blank" rel="noopener"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> Auf GitHub ansehen</a>
         <button class="btn" type="button" data-share-open><svg class="icon"><use href="#i-share"/></svg> Teilen</button>
       </div>
     </section>
@@ -99,15 +97,12 @@
     </div>
 
     <section class="sub-block reveal">
-      <h2>Auf einen Blick</h2>
-      <dl class="facts">
-        <div class="fact"><dt>Gerät</dt><dd>Amazon Fire TV (Fire OS 5 / Android 5.1 oder neuer)</dd></div>
-        <div class="fact"><dt>Quelle</dt><dd>FRITZ!Box mit DVB-C-Tuner (SAT&gt;IP)</dd></div>
-        <div class="fact"><dt>Technik</dt><dd>Eigener SAT&gt;IP-Client (RTSP + RTP/UDP) und LibVLC</dd></div>
-        <div class="fact"><dt>Bedienung</dt><dd>Komplett mit der Fernbedienung</dd></div>
-        <div class="fact"><dt>Lizenz</dt><dd>MIT</dd></div>
-        <div class="fact"><dt>Server nötig?</dt><dd>Nein — direkt von der Box</dd></div>
-      </dl>
+      <h2>Highlights</h2>
+      <ul class="features">
+        <li><span class="f-icon"><svg class="icon"><use href="#i-tv"/></svg></span><div><b>Live-TV</b><span>Die Sender kommen unverändert von der FRITZ!Box, ohne Server dazwischen.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-cal"/></svg></span><div><b>Programmübersicht</b><span>Vollbild-Raster mit Zeitachse und eigene Favoriten.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-remote"/></svg></span><div><b>Fernbedienung</b><span>Alles komplett mit der Fire-TV-Fernbedienung bedienbar.</span></div></li>
+      </ul>
     </section>
 
     <section class="sub-block reveal">
@@ -118,27 +113,10 @@
     </section>
 
     <section class="sub-block reveal">
-      <h2>Highlights</h2>
-      <ul class="features">
-        <li><span class="f-icon"><svg class="icon"><use href="#i-tv"/></svg></span><div><b>Live-TV</b><span>Hardware-Decoder, Ton und Bild synchron. Start mit dem zuletzt gesehenen Sender, Pause und „live neu starten".</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-bolt"/></svg></span><div><b>Schnelles Umschalten</b><span>Nummer, Name und laufende Sendung erscheinen sofort — geladen wird erst nach einer kurzen Pause.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-list"/></svg></span><div><b>Senderliste</b><span>Am rechten Rand mit laufender Sendung, Fortschrittsbalken, Restzeit und Uhr.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-cal"/></svg></span><div><b>Programmübersicht (EPG)</b><span>Vollbild-Raster mit Zeitachse, gespeist aus einer frei einstellbaren XMLTV-URL.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-star"/></svg></span><div><b>Favoriten</b><span>Per langem OK setzen, eigene Favoriten-Leiste und Filter „nur Favoriten".</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-gear"/></svg></span><div><b>Einstellungen</b><span>Puffer, Audio-Versatz, eigene Box-Adresse oder eigene Senderliste (M3U) und ein optionaler Beenden-Timer.</span></div></li>
-      </ul>
-    </section>
-
-    <section class="sub-block reveal">
-      <h2>Installation</h2>
-      <ol class="steps blue">
-        <li><div><b>APK laden</b><span>Die signierte APK liegt im Repository (Ordner <code>release/</code>) und, sobald angelegt, bei den <a href="https://github.com/TheCraftedTech/HomeTV/releases" target="_blank" rel="noopener">Releases</a>.</span></div></li>
-        <li><div><b>ADB-Debugging am Fire TV aktivieren</b><span>Einstellungen → Mein Fire TV → Info → 7× auf den Gerätenamen tippen, dann in den Entwickleroptionen „ADB-Debugging" einschalten und die IP-Adresse notieren.</span></div></li>
-        <li><div><b>Vom PC installieren</b><span>Mit den Android Platform-Tools:</span>
-<pre class="code">adb connect &lt;FIRE-TV-IP&gt;:5555
-adb -s &lt;FIRE-TV-IP&gt;:5555 install -r HomeTV-&lt;Version&gt;.apk</pre>
-          <span style="margin-top:8px">Danach in den Apps „Home TV" starten. Eine Variante ohne PC (App „Downloader") und alle Details stehen im <a href="https://github.com/TheCraftedTech/HomeTV#download-und-installation" target="_blank" rel="noopener">README</a>.</span></div></li>
-      </ol>
+      <div class="site-cta">
+        <div><h2>Mehr auf GitHub</h2><p>APK, Installation und Dokumentation.</p></div>
+        <a class="btn btn-blue" href="https://github.com/TheCraftedTech/HomeTV" target="_blank" rel="noopener"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> Auf GitHub ansehen</a>
+      </div>
     </section>
 
     <div class="pager">

@@ -73,11 +73,10 @@
       </div>
       <h1>OpenCue</h1>
       <p class="tagline">Open-Source-Lichtstellpult für DMX — inspiriert von dot2 onPC, mit erweiterten Funktionen.</p>
-      <p class="lede">Aus dem Windows-PC – in der Beta auch aus einem Linux-Rechner – wird ein komplettes Lichtpult: Fixtures patchen, Cues und Effekte programmieren, das Ergebnis live in 3D sehen und die Show per Tablet steuern. Läuft offline, ohne Account und ohne Lizenzschlüssel.</p>
+      <p class="lede">Aus dem Windows-PC – in der Beta auch aus einem Linux-Rechner – wird ein komplettes Lichtpult: Cues und Effekte programmieren, alles live in 3D sehen und die Show per Tablet steuern. Auf Wunsch hilft eine KI beim Programmieren. Offline, ohne Account und ohne Lizenzschlüssel.</p>
       <div class="actions">
-        <a class="btn btn-orange" href="https://thecraftedtech.github.io/opencue/download/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Download</a>
+        <a class="btn btn-orange" href="https://thecraftedtech.github.io/opencue/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg> Zur Website</a>
         <a class="btn" href="https://thecraftedtech.github.io/opencue/demo/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg> Live-Demo</a>
-        <a class="btn" href="https://thecraftedtech.github.io/opencue/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg> Projektseite &amp; Doku</a>
         <a class="btn" href="https://github.com/TheCraftedTech/opencue" target="_blank" rel="noopener"><svg class="icon fill" viewBox="0 0 16 16"><use href="#i-github"/></svg> Quellcode</a>
         <button class="btn" type="button" data-share-open><svg class="icon"><use href="#i-share"/></svg> Teilen</button>
       </div>
@@ -89,54 +88,43 @@
     </figure>
 
     <section class="sub-block reveal">
-      <h2>Auf einen Blick</h2>
-      <dl class="facts">
-        <div class="fact"><dt>Plattform</dt><dd>Windows 10 / 11 und Linux (Beta), 64-bit</dd></div>
-        <div class="fact"><dt>DMX-Ausgabe</dt><dd>Art-Net, sACN oder USB-DMX</dd></div>
-        <div class="fact"><dt>Fixtures</dt><dd>GDTF-Import (Dateien separat, z. B. GDTF Share)</dd></div>
-        <div class="fact"><dt>Oberfläche</dt><dd>6 Sprachen, darunter Deutsch &amp; Englisch</dd></div>
-        <div class="fact"><dt>Lizenz</dt><dd>GPL-3.0 oder neuer</dd></div>
-        <div class="fact"><dt>Konto nötig?</dt><dd>Nein — läuft komplett offline</dd></div>
-      </dl>
-    </section>
-
-    <section class="sub-block reveal">
       <h2>Highlights</h2>
       <ul class="features">
-        <li><span class="f-icon"><svg class="icon"><use href="#i-lib"/></svg></span><div><b>3D-Simulation</b><span>Bühne bauen, Fixtures mit echten GDTF-Modellen und Live-Licht sehen — Moving Heads lassen sich auf einen Punkt ausrichten.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><b>Cues &amp; Executors</b><span>Cue-Listen mit Fades, Follow und Timecode-Triggern.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-zap"/></svg></span><div><b>Effekt-Engine</b><span>Eigene Skriptsprache, Effect Studio und eine Befehlszeile mit Autovervollständigung.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-tablet"/></svg></span><div><b>Fernsteuerung</b><span>Tablet und Handy im Heimnetz, per QR-Code und Passwort — standardmäßig aus, jederzeit abschaltbar.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><b>Timecode &amp; Medien</b><span>Globaler Timecode, Video-/Audio-Player und Kamera-Panels.</span></div></li>
-        <li><span class="f-icon"><svg class="icon"><use href="#i-panels"/></svg></span><div><b>Dein Layout</b><span>Freie Panel-Layouts, Farbthemen und Show-Export/-Import als ZIP.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-lib"/></svg></span><div><b>3D-Simulation</b><span>Bühne bauen und Fixtures mit echten GDTF-Modellen und Live-Licht sehen.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><b>Cues &amp; Effekte</b><span>Cue-Listen mit Fades, Executors und eine eigene Effekt-Engine.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-zap"/></svg></span><div><b>KI-Assistent</b><span>Per Chat patchen und Cues bauen, lokal über Ollama oder per MCP mit Claude &amp; Co.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-tablet"/></svg></span><div><b>Fernsteuerung</b><span>Tablet und Handy im Heimnetz zeigen dasselbe Pult.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><b>Timeline &amp; Timecode</b><span>Cues auf einer Zeitleiste passend zum Ton setzen.</span></div></li>
+        <li><span class="f-icon"><svg class="icon"><use href="#i-gear"/></svg></span><div><b>Externe Steuerung</b><span>MIDI, OSC oder ein DJ-Controller als Lichtpult.</span></div></li>
       </ul>
     </section>
 
     <section class="sub-block reveal">
-      <h2>Installation</h2>
-      <h3 class="os-title">Windows 10 / 11</h3>
-      <ol class="steps">
-        <li><div><b>Setup herunterladen</b><span>Auf der <a href="https://thecraftedtech.github.io/opencue/download/" target="_blank" rel="noopener">Download-Seite</a> die aktuelle Version laden — oder direkt über die <a href="https://github.com/TheCraftedTech/opencue/releases" target="_blank" rel="noopener">GitHub-Releases</a> (Datei <code>OpenCue-Setup-v&lt;Version&gt;.exe</code>).</span></div></li>
-        <li><div><b>Setup ausführen</b><span>Sprache, Programmordner, Datenordner und Verknüpfungen auswählen. Fehlt die Edge-WebView2-Runtime, installiert das Setup sie mit (einmalig Internet nötig).</span></div></li>
-        <li><div><b>Loslegen</b><span>Beim ersten Start werden eine Demo-Show, ein Beispiel-Layout und Effekt-Skripte angelegt. Neue Versionen laufen über dasselbe Setup — OpenCue meldet, wenn es ein Update gibt.</span></div></li>
-      </ol>
-      <div class="note" style="margin-top:16px">
-        <svg class="icon"><use href="#i-info"/></svg>
-        <div><b>Windows warnt?</b> Der Installer ist noch nicht code-signiert (ein Zertifikat kostet Geld, OpenCue ist ein freies Projekt). Bei „Windows hat den PC geschützt“ auf <b>Weitere Informationen → Trotzdem ausführen</b> klicken. Details stehen auf der <a href="https://thecraftedtech.github.io/opencue/download/" target="_blank" rel="noopener">Download-Seite</a>.</div>
+      <h2>Einblicke</h2>
+      <div class="gallery-2">
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>3D-Bühne</span></div>
+          <img src="../assets/img/opencue-3d.webp" alt="OpenCue mit 3D-Bühne, Cue-Liste und Executor" width="1600" height="1000" loading="lazy" data-zoom>
+        </figure>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>Auf dem Tablet</span></div>
+          <img src="../assets/img/opencue-tablet.webp" alt="Das komplette Pult von OpenCue auf einem Tablet" width="1600" height="1000" loading="lazy" data-zoom>
+        </figure>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>Effect Studio</span></div>
+          <img src="../assets/img/opencue-studio.webp" alt="Effect Studio mit Effekt-Skript und Live-Vorschau als Kurve" width="1600" height="1000" loading="lazy" data-zoom>
+        </figure>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>KI-Assistent</span></div>
+          <img src="../assets/img/opencue-ki.webp" alt="Chat mit dem KI-Assistenten, der erklärt, wie man einen Cue speichert" width="1600" height="1000" loading="lazy" data-zoom>
+        </figure>
       </div>
+    </section>
 
-      <h3 class="os-title" id="linux">Linux <span class="badge accent-o">Beta</span></h3>
-      <ol class="steps">
-        <li><div><b>Linux-Paket herunterladen</b><span><code>OpenCue-Linux-Beta-v&lt;Version&gt;.tar.gz</code> aus dem <a href="https://github.com/TheCraftedTech/opencue/releases/latest" target="_blank" rel="noopener">neuesten Release</a> laden. Nötig sind ein 64-bit-System (x86 oder ARM) und Python 3.12 oder neuer, zum Beispiel Ubuntu 24.04.</span></div></li>
-        <li><div><b>Entpacken und installieren</b><span>Dort entpacken, wo das Programm bleiben soll:</span>
-<pre class="code">tar xzf OpenCue-Linux-Beta-v&lt;Version&gt;.tar.gz
-bash OpenCue/install.sh --service</pre>
-          <span style="margin-top:8px">Das Skript fragt nach einem Passwort. Mit <code>--service</code> startet OpenCue bei jedem Hochfahren.</span></div></li>
-        <li><div><b>Im Browser öffnen</b><span><code>http://&lt;Adresse des Rechners&gt;:8000</code> aufrufen, am selben Rechner oder von einem anderen Gerät im Netzwerk.</span></div></li>
-      </ol>
-      <div class="note" style="margin-top:16px">
-        <svg class="icon"><use href="#i-info"/></svg>
-        <div><b>Noch eine Beta:</b> Unter Linux läuft OpenCue ohne eigenes Fenster als Server, den du im Browser bedienst. Installation, Start und Update sind unter Ubuntu getestet, mit echter Lichttechnik wurde die Linux-Version noch nicht benutzt. Audioanalyse, Timecode über Audio (LTC) und Sprachsteuerung gibt es dort noch nicht. Alle Befehle stehen im <a href="https://github.com/TheCraftedTech/opencue#install-on-linux-beta" target="_blank" rel="noopener">README</a>.</div>
+    <section class="sub-block reveal">
+      <div class="site-cta">
+        <div><h2>Mehr auf der Website</h2><p>Download für Windows und Linux (Beta), alle Funktionen und die Doku.</p></div>
+        <a class="btn btn-orange" href="https://thecraftedtech.github.io/opencue/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg> Zur Website</a>
       </div>
     </section>
 
