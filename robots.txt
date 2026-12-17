@@ -6,3 +6,4 @@ Sitemap: https://thecraftedtech.github.io/sitemap.xml
 Sitemap: https://thecraftedtech.github.io/minecraft-server-utilities/sitemap.xml
 Sitemap: https://thecraftedtech.github.io/opencue/sitemap.xml
 Sitemap: https://thecraftedtech.github.io/pyfad/sitemap.xml
+Sitemap: https://thecraftedtech.github.io/Latina/sitemap.xml

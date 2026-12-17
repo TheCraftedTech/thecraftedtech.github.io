@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Vorlage für die Social-Share-Bilder (1200x630).
-  Aufruf: og.html?v=home | projekte | opencue | msu | pyfad | hometv
+  Aufruf: og.html?v=home | projekte | opencue | latina | msu | pyfad | hometv
   Erzeugt werden die JPGs mit:  python tools/og/make_og.py
 -->
 <html lang="de">
@@ -41,11 +41,11 @@
   .domain { font-family: var(--font-mono); font-size: 22px; color: #6b7280; }
 
   .vis { position: absolute; z-index: 1; display: none; }
-  body[data-v="home"] .v-home, body[data-v="projekte"] .v-projekte, body[data-v="opencue"] .v-opencue, body[data-v="msu"] .v-msu, body[data-v="pyfad"] .v-pyfad, body[data-v="hometv"] .v-hometv { display: block; }
+  body[data-v="home"] .v-home, body[data-v="projekte"] .v-projekte, body[data-v="opencue"] .v-opencue, body[data-v="latina"] .v-latina, body[data-v="msu"] .v-msu, body[data-v="pyfad"] .v-pyfad, body[data-v="hometv"] .v-hometv { display: block; }
   .only { display: none; }
-  body[data-v="home"] .only-home, body[data-v="projekte"] .only-projekte, body[data-v="opencue"] .only-opencue, body[data-v="msu"] .only-msu, body[data-v="pyfad"] .only-pyfad, body[data-v="hometv"] .only-hometv { display: block; }
+  body[data-v="home"] .only-home, body[data-v="projekte"] .only-projekte, body[data-v="opencue"] .only-opencue, body[data-v="latina"] .only-latina, body[data-v="msu"] .only-msu, body[data-v="pyfad"] .only-pyfad, body[data-v="hometv"] .only-hometv { display: block; }
   .only.flex { display: none; }
-  body[data-v="home"] .only-home.flex, body[data-v="projekte"] .only-projekte.flex, body[data-v="opencue"] .only-opencue.flex, body[data-v="msu"] .only-msu.flex, body[data-v="pyfad"] .only-pyfad.flex, body[data-v="hometv"] .only-hometv.flex { display: flex; }
+  body[data-v="home"] .only-home.flex, body[data-v="projekte"] .only-projekte.flex, body[data-v="opencue"] .only-opencue.flex, body[data-v="latina"] .only-latina.flex, body[data-v="msu"] .only-msu.flex, body[data-v="pyfad"] .only-pyfad.flex, body[data-v="hometv"] .only-hometv.flex { display: flex; }
 
   /* home: big logo */
   .v-home { right: 52px; top: 100px; width: 430px; height: 430px; }
@@ -74,6 +74,14 @@
   .v-pyfad .win.back { right: -150px; top: 54px; transform: rotate(4deg); }
   .v-pyfad .win.front { right: 40px; top: 226px; transform: rotate(-4deg); }
   .v-pyfad .badge-icon { position: absolute; right: 470px; top: 150px; width: 128px; height: 128px; border-radius: 28px; border: 2px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+
+  /* Latina: zwei Fenster und das Logo */
+  .v-latina { right: 0; top: 0; width: 620px; height: 630px; }
+  .v-latina .win { position: absolute; width: 540px; box-shadow: 0 50px 110px rgba(0,0,0,.7), 0 0 120px rgba(196,72,58,.3); }
+  .v-latina .win.back { right: -150px; top: 54px; transform: rotate(4deg); }
+  .v-latina .win.front { right: 40px; top: 226px; transform: rotate(-4deg); }
+  .v-latina .badge-icon { position: absolute; right: 470px; top: 150px; width: 128px; height: 128px; border-radius: 28px; border: 2px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .pill.r { color: #f39a8a; border-color: rgba(214,92,74,.55); background: rgba(196,72,58,.18); }
 
   /* Home TV */
   .v-hometv { right: 44px; top: 150px; width: 520px; }
@@ -108,13 +116,19 @@
       <div class="only only-projekte">
         <p class="label">Übersicht</p>
         <h1 class="title">Projekte</h1>
-        <p class="sub">Vier Projekte, alle offen auf GitHub</p>
+        <p class="sub">Fünf Projekte, alle offen auf GitHub</p>
       </div>
       <!-- opencue -->
       <div class="only only-opencue">
         <p class="label">Projekt</p>
         <h1 class="title">OpenCue</h1>
-        <p class="sub">Open-Source-Lichtstellpult für DMX unter Windows</p>
+        <p class="sub">Open-Source-Lichtstellpult für DMX unter Windows und Linux</p>
+      </div>
+      <!-- latina -->
+      <div class="only only-latina">
+        <p class="label" style="color:#f39a8a">Projekt</p>
+        <h1 class="title">Latina</h1>
+        <p class="sub">Latein-Grammatik gemeinsam üben, ab Klasse 6</p>
       </div>
       <!-- msu -->
       <div class="only only-msu">
@@ -137,8 +151,9 @@
     </div>
 
     <div class="only only-home flex pills" style="margin-bottom:22px"><span class="pill o">Python</span><span class="pill">JavaScript</span><span class="pill">Java</span><span class="pill">Arduino</span><span class="pill b">Windows</span></div>
-    <div class="only only-projekte flex pills" style="margin-bottom:22px"><span class="pill o">OpenCue</span><span class="pill g">Server Utilities</span><span class="pill y">Pyfad</span><span class="pill b">Home TV</span></div>
-    <div class="only only-opencue flex pills" style="margin-bottom:22px"><span class="pill o">Windows 10 / 11</span><span class="pill">3D-Simulation</span><span class="pill">GPL-3.0</span></div>
+    <div class="only only-projekte flex pills" style="margin-bottom:22px"><span class="pill o">OpenCue</span><span class="pill r">Latina</span><span class="pill g">Server Utilities</span><span class="pill y">Pyfad</span><span class="pill b">Home TV</span></div>
+    <div class="only only-opencue flex pills" style="margin-bottom:22px"><span class="pill o">Windows · Linux (Beta)</span><span class="pill">3D-Simulation</span><span class="pill">GPL-3.0</span></div>
+    <div class="only only-latina flex pills" style="margin-bottom:22px"><span class="pill r">Im Browser</span><span class="pill">Auch offline</span><span class="pill">MIT</span></div>
     <div class="only only-hometv flex pills" style="margin-bottom:22px"><span class="pill b">Fire TV</span><span class="pill">SAT&gt;IP</span><span class="pill">MIT</span></div>
     <div class="only only-msu flex pills" style="margin-bottom:22px"><span class="pill g">Java Edition</span><span class="pill">Im Browser</span><span class="pill">MIT</span></div>
     <div class="only only-pyfad flex pills" style="margin-bottom:22px"><span class="pill y">Im Browser</span><span class="pill">Aufgaben mit Prüfung</span><span class="pill">MIT</span></div>
@@ -148,6 +163,12 @@
   <div class="vis v-home"><img src="../../assets/img/logo-1200.webp" alt=""></div>
 
   <div class="vis v-opencue"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../../assets/img/opencue-demo.webp" alt=""></div></div>
+
+  <div class="vis v-latina">
+    <div class="win back"><div class="bar"><i></i><i></i><i></i></div><img src="../../assets/img/latina-woerter.webp" alt=""></div>
+    <div class="win front"><div class="bar"><i></i><i></i><i></i></div><img src="../../assets/img/latina-start.webp" alt=""></div>
+    <img class="badge-icon" src="../../assets/img/latina-icon.png" alt="">
+  </div>
 
   <div class="vis v-msu">
     <div class="win back"><div class="bar"><i></i><i></i><i></i></div><img src="../../assets/img/msu-editor.webp" alt=""></div>

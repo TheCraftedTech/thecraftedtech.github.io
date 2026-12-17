@@ -12,7 +12,8 @@ Die Seite ist bewusst schlank: reines HTML, CSS und ein wenig JavaScript — **k
 | --- | --- | --- |
 | Start | `index.html` | Profil, Projekt-Teaser, Arbeitsweise |
 | Projekte | `projekte/index.html` | Übersicht aller Projekte |
-| OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows |
+| OpenCue | `projekte/opencue.html` | Details zum DMX-Lichtstellpult für Windows und Linux (Beta) |
+| Latina | `projekte/latina.html` | Details zur Latein-Lernseite |
 | Minecraft Server Utilities | `projekte/minecraft-server-utilities.html` | Details zu den Online-Tools für Minecraft-Server |
 | Pyfad | `projekte/pyfad.html` | Details zur Python-Lernseite (die Lektionsliste dort bei neuen Lektionen ergänzen) |
 | Home TV | `projekte/hometv.html` | Details zur Live-TV-App für den Fire TV |
@@ -74,6 +75,7 @@ Feste Karten mit kurzem Link; ihr Inhalt lässt sich per URL nicht verändern (n
 | --- | --- | --- |
 | Profil | <https://thecraftedtech.github.io/business-card.html?profil> | <https://thecraftedtech.github.io/business-card.html?profil&layout=square> |
 | OpenCue | <https://thecraftedtech.github.io/business-card.html?opencue> | <https://thecraftedtech.github.io/business-card.html?opencue&layout=square> |
+| Latina | <https://thecraftedtech.github.io/business-card.html?latina> | <https://thecraftedtech.github.io/business-card.html?latina&layout=square> |
 | Server Utilities | <https://thecraftedtech.github.io/business-card.html?serverutilities> | <https://thecraftedtech.github.io/business-card.html?serverutilities&layout=square> |
 | Pyfad | <https://thecraftedtech.github.io/business-card.html?pyfad> | <https://thecraftedtech.github.io/business-card.html?pyfad&layout=square> |
 | Home TV | <https://thecraftedtech.github.io/business-card.html?hometv> | <https://thecraftedtech.github.io/business-card.html?hometv&layout=square> |
@@ -189,8 +191,8 @@ Für eine neue Seite in `og.html` einen Block (`.only-NAME`, `.v-NAME`) ergänze
 
 ## Suchmaschinen
 
-- In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen: `sitemap.xml`, `minecraft-server-utilities/sitemap.xml`, `pyfad/sitemap.xml` und `opencue/sitemap.xml`.
-- `robots.txt` gilt nur im Stammverzeichnis, deshalb stehen dort alle drei Sitemaps. Die Sitemaps der Projektseiten pflegt das jeweilige Repository; neue Projektseiten dort mit einer weiteren `Sitemap:`-Zeile ergänzen.
+- In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** einreichen: `sitemap.xml`, `minecraft-server-utilities/sitemap.xml`, `pyfad/sitemap.xml`, `Latina/sitemap.xml` und `opencue/sitemap.xml`.
+- `robots.txt` gilt nur im Stammverzeichnis, deshalb stehen dort auch die Sitemaps der Projektseiten. Die Sitemaps der Projektseiten pflegt das jeweilige Repository; neue Projektseiten dort mit einer weiteren `Sitemap:`-Zeile ergänzen.
 - Die Inhaberschaft ist über das `google-site-verification`-Meta-Tag in `index.html` bestätigt — **das Tag nicht entfernen**.
 - Beim Ändern von Seiten bitte `<lastmod>` in der Sitemap aktualisieren.
 - Hilfsseite zum Beantragen der Indexierung: <https://thecraftedtech.github.io/google-search-console.html>. Sie liest die veröffentlichten Sitemaps und Seiten beim Öffnen und listet Seiten, Bilder und Videos auf.
@@ -216,6 +218,7 @@ Fremde Bestandteile behalten ihre eigenen Bedingungen: die Schriften in `assets/
 ## Projekte
 
 - **OpenCue** — Open-Source-Lichtstellpult für DMX: <https://github.com/TheCraftedTech/opencue>
+- **Latina** (MIT, Inhalte CC BY-SA 4.0) — Latein-Grammatik gemeinsam üben: <https://github.com/TheCraftedTech/Latina>
 - **Minecraft Server Utilities** (MIT) — Online-Tools für Minecraft-Server: <https://github.com/TheCraftedTech/minecraft-server-utilities>
 - **Pyfad** (MIT) — Python auf Deutsch lernen und nachschlagen: <https://github.com/TheCraftedTech/pyfad>
 - **Home TV** — Live-TV für den Fire TV: <https://github.com/TheCraftedTech/HomeTV>

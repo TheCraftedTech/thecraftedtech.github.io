@@ -36,7 +36,7 @@ window.TCT_CARD_CONFIG = {
       label: 'OpenCue',
       name: 'OpenCue',
       title: 'DMX-Lichtstellpult',
-      text: 'Open Source für Windows',
+      text: 'Open Source für Windows und Linux',
       avatar: 'opencue-icon.png',
       bg: 'beams',
       footer: '0',
@@ -45,6 +45,23 @@ window.TCT_CARD_CONFIG = {
         'link:https://thecraftedtech.github.io/opencue/download/|Download',
         'link:https://thecraftedtech.github.io/opencue/demo/|Demo',
         'github:TheCraftedTech/opencue|GitHub'
+      ]
+    },
+    latina: {
+      label: 'Latina',
+      name: 'Latina',
+      title: 'Latein üben',
+      text: 'Tafel, Laptop und Tablet',
+      avatar: 'latina-icon.png',
+      bgcolor: '231512',
+      accent: 'e0654f',
+      accent2: 'c99a4b',
+      bg: 'glow',
+      footer: '0',
+      fields: [
+        'link:https://thecraftedtech.github.io/projekte/latina.html|Projektseite',
+        'link:https://thecraftedtech.github.io/Latina/|Latina öffnen',
+        'github:TheCraftedTech/Latina|GitHub'
       ]
     },
     serverutilities: {
